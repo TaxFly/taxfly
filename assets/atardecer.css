@@ -412,3 +412,44 @@ html, body { background: var(--bg) !important; background-image: none !important
   body > .wrap > .card:has(> .conv-group) > .slabel { column-span: all; }
   body > .wrap > .card:has(> .conv-group) > .conv-group { break-inside: avoid; }
 }
+
+/* ==========================================================================
+   Ronda 4: en PC el contenido ocupa todo el ancho disponible.
+   ========================================================================== */
+@media (min-width: 1200px) {
+  body { padding-right: 40px !important; padding-left: calc(var(--tf-side) + 40px) !important; }
+  .header, .nav-bar-wrap, .panel, .plan-food-switch, #plan-places-root,
+  .reservation-group, .reservations-intro, .hdr-in, body > .wrap,
+  .nav-bar:not(.taxfly-main-nav), .trip-inline-loading {
+    max-width: none !important; width: 100% !important; box-sizing: border-box;
+  }
+
+  /* Botones del pie: sin giro ni cambio de tamaño al pasar el mouse */
+  .taxfly-main-nav #btnSettings:hover,
+  .taxfly-main-nav #btnSettings:focus-visible { transform: none !important; }
+  html body #ai-bubble,
+  html body #ai-bubble:hover,
+  html body #ai-bubble:focus-visible {
+    width: calc(var(--tf-side) - 28px) !important; transform: none !important; transition: background .15s !important;
+  }
+}
+
+/* Calculadora: las pestañas pegadas a la calculadora (sin hueco) */
+@media (min-width: 1400px) {
+  body > .wrap:has(> .calc-tabs) > .calc-tabs { grid-row: 2; align-self: start; height: 46px; margin: 0 !important; }
+  body > .wrap:has(> .calc-tabs) > .calc-tabs > * { height: 100%; }
+  body > .wrap:has(> .calc-tabs) > .calc-panel { grid-row: 2 / 8; margin-top: 58px !important; }
+}
+
+/* Pantallas muy anchas: más columnas */
+@media (min-width: 1800px) {
+  body > .wrap:has(> .greeting-banner) { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  body > .wrap:has(> .greeting-banner) > .greeting-banner { grid-column: 1 / 3; }
+  body > .wrap:has(> .greeting-banner) > .next-event-card { grid-column: 3 / 5; }
+  body > .wrap:has(> .greeting-banner) > .widget-budget { grid-column: 1 / 3; }
+  body > .wrap:has(> .greeting-banner) > .weather-widget { grid-column: 3 / 5; }
+  body > .wrap:has(> .greeting-banner) > .widgets-grid { grid-column: 1 / 3; }
+  body > .wrap:has(> .greeting-banner) > .tip-card { grid-column: 3 / 5; }
+  #doc-list { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  body > .wrap > .card:has(> .conv-group) { columns: 3; }
+}
