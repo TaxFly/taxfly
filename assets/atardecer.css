@@ -453,3 +453,11 @@ html, body { background: var(--bg) !important; background-image: none !important
   #doc-list { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   body > .wrap > .card:has(> .conv-group) { columns: 3; }
 }
+
+/* ==========================================================================
+   Ronda 5: en pantallas muy grandes (o con zoom del navegador bajo) la app
+   se agranda sola para que textos y tarjetas tengan buen tamaño.
+   ========================================================================== */
+@media (min-width: 2200px) { html { zoom: 1.2; } }
+@media (min-width: 2600px) { html { zoom: 1.35; } }
+@media (min-width: 3000px) { html { zoom: 1.5; } }
