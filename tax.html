@@ -138,7 +138,7 @@ document.addEventListener("DOMContentLoaded", function() {
         #custom-tip-input{background:transparent;border:none;padding:0;width:36px;text-align:center;font-size:.8rem;color:var(--accent);font-weight:800;outline:none;font-family:inherit;}
         #val-tip-custom{font-size:.55rem;font-weight:600;color:var(--accent);opacity:.8;margin-top:2px;}
 
-        .final-box{background:var(--primary);padding:18px;border-radius:var(--radius-sm);color:white;margin-bottom:14px;box-shadow:0 4px 16px rgba(37,99,235,.25);}
+        .final-box{background:var(--primary);padding:18px;border-radius:var(--radius-sm);color:var(--on-primary,#fff);margin-bottom:14px;box-shadow:0 4px 16px rgba(37,99,235,.25);}
         .final-label{font-size:.65rem;font-weight:800;opacity:.85;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;}
         .final-value{font-size:2.1rem;font-weight:900;}
 
@@ -199,7 +199,7 @@ document.addEventListener("DOMContentLoaded", function() {
         .people-btn:hover{border-color:var(--primary);background:var(--primary-dim);color:var(--primary);}
         .people-count{font-size:1.4rem;font-weight:900;color:var(--primary);min-width:28px;text-align:center;}
         .people-label{font-size:.7rem;color:var(--text-sub);font-weight:700;}
-        .split-result{background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:var(--radius-sm);padding:16px;color:white;margin-top:14px;}
+        .split-result{background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:var(--radius-sm);padding:16px;color:var(--on-primary,#fff);margin-top:14px;}
         .split-result-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;margin-top:10px;align-items:center;}
         .split-stat{text-align:center;}
         .split-stat-val{font-size:1.3rem;font-weight:900;line-height:1;}
@@ -220,7 +220,7 @@ document.addEventListener("DOMContentLoaded", function() {
         .cart-add-row input{flex:1;}
         .cart-exempt-toggle{display:flex;align-items:center;gap:5px;font-size:.58rem;font-weight:800;color:var(--text-dim);text-transform:uppercase;letter-spacing:.3px;white-space:nowrap;flex-shrink:0;}
         .cart-exempt-toggle input{width:16px;height:16px;padding:0;flex-shrink:0;accent-color:var(--primary);}
-        .cart-add-btn{flex-shrink:0;width:48px;height:48px;border:none;border-radius:var(--radius-sm);background:var(--primary);color:#fff;font-size:1.4rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--tr);}
+        .cart-add-btn{flex-shrink:0;width:48px;height:48px;border:none;border-radius:var(--radius-sm);background:var(--primary);color:var(--on-primary,#fff);font-size:1.4rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--tr);}
         .cart-add-btn:hover{opacity:.88;}
         .cart-list{display:flex;flex-direction:column;gap:6px;margin-bottom:6px;max-height:260px;overflow-y:auto;}
         .cart-empty{text-align:center;font-size:.72rem;font-weight:600;color:var(--text-dim);padding:14px 0;}
@@ -237,7 +237,7 @@ document.addEventListener("DOMContentLoaded", function() {
         .cart-btn{flex:1;padding:13px 10px;border-radius:var(--radius-sm);font-size:.75rem;font-weight:800;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;transition:var(--tr);border:1.5px solid var(--border);}
         .cart-btn-clear{background:var(--input-bg);color:var(--text-sub);}
         .cart-btn-clear:hover{border-color:#ef4444;color:#ef4444;}
-        .cart-btn-save{background:var(--primary);color:#fff;border-color:var(--primary);}
+        .cart-btn-save{background:var(--primary);color:var(--on-primary,#fff);border-color:var(--primary);}
         .cart-btn-save:hover{opacity:.9;}
 
         .app-footer{margin-top:8px;padding:12px 0;text-align:center;font-size:.7rem;color:var(--text-dim);font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;}
@@ -274,7 +274,7 @@ document.addEventListener("DOMContentLoaded", function() {
         .modal-actions{display:flex;flex-direction:column;gap:10px;margin-top:18px;}
         .btn{width:100%;padding:15px;border:none;border-radius:var(--radius-sm);font-family:inherit;font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px;}
         .btn:active{transform:scale(.97);}
-        .btn-primary{background:var(--primary);color:white;box-shadow:0 4px 14px rgba(37,99,235,.3);}
+        .btn-primary{background:var(--primary);color:var(--on-primary,#fff);box-shadow:0 4px 14px rgba(37,99,235,.3);}
         .btn-ghost{background:transparent;color:var(--text-sub);border:1.5px solid var(--border);}        .lang-opt img{width:18px;border-radius:2px;}        .btn-danger{color:var(--danger)!important;border-color:rgba(239,68,68,.3)!important;}
     
         
@@ -321,7 +321,7 @@ document.addEventListener("DOMContentLoaded", function() {
             display:flex;align-items:center;justify-content:center;
         }
         .poo-key:hover{background:var(--input-bg);border-color:var(--primary);}
-        .poo-key:active{transform:scale(.92);background:var(--primary);color:white;border-color:var(--primary);}
+        .poo-key:active{transform:scale(.92);background:var(--primary);color:var(--on-primary,#fff);border-color:var(--primary);}
         .poo-key.empty{border:none;background:transparent;pointer-events:none;}
         .poo-error{font-size:.78rem;font-weight:700;color:var(--danger);min-height:18px;margin-bottom:4px;}
 
@@ -386,6 +386,7 @@ if ("serviceWorker" in navigator) {
 <script src="assets/guide-pages.js" defer></script>
 <script src="assets/mascot.js" defer></script>
 <script src="assets/guide.js" defer></script>
+<link rel="stylesheet" href="assets/atardecer.css">
 </head>
 <body>
 
@@ -808,7 +809,7 @@ if ("serviceWorker" in navigator) {
         onblur="this.style.borderColor='var(--border)';this.style.boxShadow='none'"
         placeholder="••••" enterkeyhint="next">
       <div id="pinError" style="display:none;background:rgba(239,68,68,.1);border:1.5px solid var(--danger);border-radius:10px;padding:10px 12px;font-size:.78rem;font-weight:700;color:var(--danger);margin-bottom:12px;text-align:center;"></div>
-      <button onclick="confirmarPIN()" style="width:100%;padding:15px;border:none;border-radius:var(--radius-sm);background:var(--primary);color:white;font-family:inherit;font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;cursor:pointer;box-shadow:0 4px 14px rgba(37,99,235,.3);transition:.2s;" id="pinConfirmBtn">Guardar PIN</button>
+      <button onclick="confirmarPIN()" style="width:100%;padding:15px;border:none;border-radius:var(--radius-sm);background:var(--primary);color:var(--on-primary,#fff);font-family:inherit;font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;cursor:pointer;box-shadow:0 4px 14px rgba(37,99,235,.3);transition:.2s;" id="pinConfirmBtn">Guardar PIN</button>
     </div>
     <div id="pinStep2" style="display:none;text-align:center;padding:8px 0;">
       <div style="font-size:2.8rem;margin-bottom:10px;">✅</div>

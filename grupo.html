@@ -76,7 +76,7 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
         
         .btn{width:100%;padding:15px;border:none;border-radius:var(--radius-sm);font-family:inherit;font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px;}
         .btn:active{transform:scale(.97);}
-        .btn-primary{background:var(--primary);color:white;box-shadow:0 4px 14px rgba(37,99,235,.3);}
+        .btn-primary{background:var(--primary);color:var(--on-primary,#fff);box-shadow:0 4px 14px rgba(37,99,235,.3);}
         .btn-primary:hover{background:#1d4ed8;}
         .btn-success{background:var(--success);color:white;box-shadow:0 4px 14px rgba(16,185,129,.3);}
         .btn-ghost{background:transparent;color:var(--text-sub);border:1.5px solid var(--border);}
@@ -98,7 +98,7 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
         .tabs{display:flex;background:var(--surface);border-radius:14px;padding:5px;gap:3px;margin-bottom:16px;border:1px solid var(--border);box-shadow:var(--shadow);}
         .tab-btn{flex:1;padding:9px 4px;border:none;border-radius:10px;background:transparent;color:var(--text-sub);cursor:pointer;font-size:.7rem;font-weight:800;font-family:inherit;text-transform:uppercase;letter-spacing:.3px;transition:var(--tr);display:flex;flex-direction:column;align-items:center;gap:2px;}
         .tab-btn .ti{font-size:15px;}
-        .tab-btn.active{background:var(--primary);color:white;box-shadow:0 2px 8px rgba(37,99,235,.3);}
+        .tab-btn.active{background:var(--primary);color:var(--on-primary,#fff);box-shadow:0 2px 8px rgba(37,99,235,.3);}
         .tab-panel{display:none;}
         .tab-panel.active{display:block;}
 
@@ -135,7 +135,7 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
         .b-m{margin-left:auto;font-weight:900;font-size:1rem;color:var(--text);background:var(--surface);border-radius:8px;padding:4px 10px;border:1px solid var(--border);flex-shrink:0;}
 
         
-        .total-hero{background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:var(--radius-sm);padding:20px;color:white;text-align:center;margin-bottom:14px;box-shadow:0 6px 20px rgba(37,99,235,.25);}
+        .total-hero{background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:var(--radius-sm);padding:20px;color:var(--on-primary,#fff);text-align:center;margin-bottom:14px;box-shadow:0 6px 20px rgba(37,99,235,.25);}
         .total-hero-lbl{font-size:.6rem;font-weight:800;opacity:.85;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;}
         .total-hero-val{font-size:2.1rem;font-weight:900;}
         .resumen-row{padding:12px 0;border-bottom:1px solid var(--border);}
@@ -205,13 +205,13 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
         .grupo-item:hover{border-color:var(--primary);}
         .grupo-item-name{font-weight:800;font-size:.88rem;}
         .grupo-item-code{font-size:.68rem;color:var(--text-dim);font-weight:700;margin-top:2px;}
-        .grupo-item-btn{background:var(--primary);color:white;border:none;border-radius:8px;padding:6px 12px;font-size:.72rem;font-weight:800;cursor:pointer;font-family:inherit;}
+        .grupo-item-btn{background:var(--primary);color:var(--on-primary,#fff);border:none;border-radius:8px;padding:6px 12px;font-size:.72rem;font-weight:800;cursor:pointer;font-family:inherit;}
 
         
         .explain-card{background:rgba(37,99,235,.06);border:1.5px solid rgba(37,99,235,.2);border-radius:var(--radius-sm);padding:14px;margin-top:14px;}
         .explain-title{font-size:.65rem;font-weight:900;text-transform:uppercase;letter-spacing:.8px;color:var(--primary);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
         .explain-step{display:flex;gap:10px;margin-bottom:8px;align-items:flex-start;}
-        .explain-num{width:20px;height:20px;border-radius:50%;background:var(--primary);color:white;font-size:.6rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+        .explain-num{width:20px;height:20px;border-radius:50%;background:var(--primary);color:var(--on-primary,#fff);font-size:.6rem;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
         .explain-text{font-size:.74rem;font-weight:600;color:var(--text-sub);line-height:1.4;}
 
         
@@ -317,6 +317,7 @@ if ("serviceWorker" in navigator) {
 <script src="assets/guide-pages.js" defer></script>
 <script src="assets/mascot.js" defer></script>
 <script src="assets/guide.js" defer></script>
+<link rel="stylesheet" href="assets/atardecer.css">
 </head>
 <body>
 

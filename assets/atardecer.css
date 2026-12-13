@@ -1,0 +1,177 @@
+/* ==========================================================================
+   TaxFly · capa visual "Atardecer"
+   Se carga al final de cada página. No cambia estructura: solo colores,
+   superficies y algunos arreglos de vista.
+   - Oscuro: azul noche + un solo acento naranja.
+   - Claro: gris azulado + naranja quemado (legible con texto blanco).
+   ========================================================================== */
+
+:root {
+  --tf-orange: #B5530A;
+  --tf-orange-dim: rgba(181, 83, 10, .10);
+  --on-primary: #FFFFFF;
+  --hero: #13284B;
+  --hero-line: #13284B;
+  --hero-accent: #FFB65C;
+
+  --primary: var(--tf-orange);
+  --primary-dim: var(--tf-orange-dim);
+  --accent: var(--tf-orange);
+  --accent-dim: var(--tf-orange-dim);
+  --header-color: #0F1B2D;
+
+  --bg: #F3F5F8;
+  --surface: #FFFFFF;
+  --surface-2: #F5F7FA;
+  --surface2: #F5F7FA;
+  --input-bg: #F5F7FA;
+  --border: #DDE3EB;
+  --text: #0F1B2D;
+  --text-sub: #4A5872;
+  --text-dim: #5B6880;
+  --muted: #4A5872;
+
+  --shadow: 0 1px 2px rgba(15, 27, 45, .05);
+  --shadow-lg: 0 14px 36px rgba(15, 27, 45, .14);
+  --ui-accent: var(--tf-orange);
+  --ui-accent2: var(--tf-orange);
+  --ui-glow: none;
+}
+
+[data-theme="dark"] {
+  --tf-orange: #F5A524;
+  --tf-orange-dim: rgba(245, 165, 36, .14);
+  --on-primary: #1B1203;
+  --hero: #1A2440;
+  --hero-line: #2A3658;
+  --hero-accent: #F5A524;
+
+  --primary: var(--tf-orange);
+  --primary-dim: var(--tf-orange-dim);
+  --accent: var(--tf-orange);
+  --accent-dim: var(--tf-orange-dim);
+  --header-color: #F5A524;
+
+  --bg: #0E1320;
+  --surface: #161D2D;
+  --surface-2: #1E2638;
+  --surface2: #1E2638;
+  --input-bg: #1E2638;
+  --border: #273044;
+  --text: #EEF1F6;
+  --text-sub: #A6AFC0;
+  --text-dim: #8D96A8;
+  --muted: #A6AFC0;
+
+  --shadow: none;
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, .5);
+}
+
+/* Variables que algunos componentes redefinen localmente */
+.taxfly-main-nav,
+[data-theme="dark"] .taxfly-main-nav {
+  --surface: inherit; --surface-2: inherit; --border: inherit;
+  --text: inherit; --text-sub: inherit;
+  --primary: var(--tf-orange); --primary-dim: var(--tf-orange-dim);
+}
+html body, html body[class*="theme-"], html body[data-sec] {
+  --theme-accent: var(--tf-orange);
+  --theme-accent2: var(--tf-orange);
+}
+
+/* Fondo liso (sin manchas de color) */
+html, body { background: var(--bg) !important; background-image: none !important; }
+
+/* Foco visible con el acento */
+:where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--tf-orange) !important;
+  outline-offset: 2px;
+}
+::selection { background: color-mix(in srgb, var(--tf-orange) 35%, transparent); }
+
+/* ---------- Encabezado y barra principal (misma estructura) ---------- */
+:is(.app-header, .header, .taxfly-wordmark) .wm-usa { color: var(--tf-orange) !important; }
+.taxfly-main-nav.nav-bar { box-shadow: none; }
+.taxfly-main-nav.nav-bar > .btn-nav.active,
+.nav-bar .btn-nav.active {
+  background: var(--tf-orange) !important;
+  color: var(--on-primary) !important;
+  box-shadow: none !important;
+}
+.taxfly-main-nav.nav-bar > .btn-nav:not(.active):hover,
+.taxfly-main-nav.nav-bar > .btn-nav-more:hover,
+.taxfly-main-nav.nav-bar > .btn-nav-more.open,
+.taxfly-main-nav.nav-bar > .btn-nav-more.is-current {
+  background: var(--tf-orange-dim) !important;
+  color: var(--tf-orange) !important;
+}
+.taxfly-main-nav .dd-item:hover,
+.taxfly-main-nav .dd-item.current { background: var(--tf-orange-dim); }
+/* Íconos del menú "Más": un solo tono suave en vez de cinco colores */
+.taxfly-main-nav .dd-icon { --tone: var(--tf-orange); }
+.taxfly-main-nav .nav-dropdown { border-width: 1px; }
+/* En celular los textos de la barra quedaban en 7px: ilegibles */
+@media (max-width: 599px) {
+  .taxfly-main-nav.nav-bar > .btn-nav,
+  .taxfly-main-nav.nav-bar > .btn-nav-more,
+  .taxfly-main-nav .more-lbl {
+    font-size: 9px !important; letter-spacing: 0 !important; font-weight: 800 !important;
+  }
+  /* Antes "CALCULADORA" y "PLANIFICACIÓN" se cortaban en dos renglones */
+  .taxfly-main-nav.nav-bar > .btn-nav > span:last-child,
+  .taxfly-main-nav.nav-bar .more-lbl {
+    white-space: nowrap !important; overflow-wrap: normal !important;
+    overflow: hidden; max-width: 100%;
+  }
+}
+/* En pantallas angostas los dos nombres largos no entran: versión corta (español) */
+@media (max-width: 460px) {
+  html[lang^="es"] .taxfly-main-nav .btn-nav[href^="tax.html"] > span:last-child,
+  html[lang^="es"] .taxfly-main-nav .btn-nav[href^="planificacion.html"] > span:last-child { font-size: 0 !important; }
+  html[lang^="es"] .taxfly-main-nav .btn-nav[href^="tax.html"] > span:last-child::after { content: "CALCULAR"; font-size: 9px; }
+  html[lang^="es"] .taxfly-main-nav .btn-nav[href^="planificacion.html"] > span:last-child::after { content: "PLAN"; font-size: 9px; }
+}
+.tf-hsearch:focus-within { border-color: var(--tf-orange); box-shadow: 0 0 0 3px var(--tf-orange-dim); color: var(--tf-orange); }
+.tf-hsearch-cancel { color: var(--tf-orange); }
+
+/* ---------- Tarjetas principales: azul noche liso + naranja ---------- */
+.greeting-banner,
+.widget-budget,
+.budget-card:not(.bc-over),
+.final-box {
+  background: var(--hero) !important;
+  background-image: none !important;
+  border: 1px solid var(--hero-line);
+  box-shadow: none !important;
+  color: #FFFFFF !important;
+}
+.greeting-banner::before { display: none !important; }
+.greeting-banner::after { opacity: .08 !important; }
+.wb-value, .budget-value { color: var(--hero-accent) !important; }
+.wb-bar-fill { background: var(--hero-accent) !important; }
+.wb-bar-track, .bc-progress { background: rgba(255, 255, 255, .16) !important; }
+
+/* Tarjetas y superficies: borde fino y sin sombras pesadas */
+[data-theme="dark"] :is(.widget, .card, .next-event-card, .section-card, .glass-card) {
+  box-shadow: none !important;
+}
+
+/* Botones de acento (texto legible sobre el naranja) */
+.btn-primary, .tab-btn.active, .action-btn.primary, .btn-generate,
+.cart-btn-save, .cart-add-btn, .ocr-btn-confirm, .day-tab.active, .day-nav-btn.active,
+.cat-filter-btn.active, .frases-tab.active, .lang-opt.active, .theme-opt.active,
+.plan-food-switch button.active, .plan-section-more.active > summary, .plan-note-add,
+.btn.primary {
+  box-shadow: none !important;
+}
+
+/* Botón celeste de "Escanear": pasa al acento */
+.btn-cyan { background: var(--tf-orange) !important; color: var(--on-primary) !important; box-shadow: none !important; }
+.btn-cyan small { color: inherit !important; opacity: .8; }
+
+/* Login: el naranja ya era de la marca; solo unificamos el fondo */
+[data-theme="dark"] .login-card, [data-theme="dark"] .auth-card { box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+}

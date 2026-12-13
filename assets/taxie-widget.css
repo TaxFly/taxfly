@@ -1,7 +1,7 @@
 #ai-bubble {
     position: fixed; bottom: 24px; left: 20px; z-index: 3000;
     width: 56px; height: 56px; border-radius: 50%; border: none; cursor: pointer;
-    background: linear-gradient(135deg,#2563eb,#1d4ed8);
+    background: var(--primary);
     box-shadow: 0 4px 20px rgba(37,99,235,0.45);
     display: flex; align-items: center; justify-content: center;
     transition: transform .2s, box-shadow .2s;
@@ -30,7 +30,7 @@
 }
 #ai-header {
     display:flex; align-items:center; gap:10px; padding:12px 14px;
-    background: linear-gradient(135deg,#2563eb,#1d4ed8); flex-shrink:0;
+    background: var(--primary); flex-shrink:0;
 }
 #ai-header svg { width:22px; height:22px; flex-shrink:0; }
 .ai-header-text { flex:1; }
@@ -55,7 +55,7 @@
 }
 @keyframes msgIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
 .ai-msg.user {
-    align-self:flex-end; background:#2563eb; color:white; border-bottom-right-radius:4px;
+    align-self:flex-end; background:var(--primary); color:var(--on-primary,#fff); border-bottom-right-radius:4px;
 }
 .ai-msg.bot {
     align-self:flex-start; background:var(--hover,#273548); color:var(--text,#e2e8f0);
@@ -97,7 +97,7 @@
 }
 #ai-input:focus { border-color:#2563eb; }
 #ai-send {
-    width:36px; height:36px; border-radius:10px; border:none; background:#2563eb;
+    width:36px; height:36px; border-radius:10px; border:none; background:var(--primary);
     cursor:pointer; display:flex; align-items:center; justify-content:center;
     transition:background .15s, transform .1s; flex-shrink:0; align-self:flex-end;
 }

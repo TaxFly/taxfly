@@ -9,7 +9,7 @@ body::before { background: transparent !important; }
 .taxfly-wordmark>svg,.app-header .logo>svg{width:32px;height:32px;flex:none;}
 .taxfly-main-nav.nav-bar {position:relative;top:auto;display:flex;align-items:center;gap:5px;padding:8px;margin:0 0 16px;width:100%;box-sizing:border-box;border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--shadow);overflow:visible;}
 .taxfly-main-nav.nav-bar>.btn-nav,.taxfly-main-nav.nav-bar>.btn-nav-more {flex:1 1 0;min-width:0;min-height:64px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;border-radius:11px;background:transparent;color:var(--text-sub,var(--muted));font:800 10px 'DM Sans',sans-serif;letter-spacing:.3px;text-transform:uppercase;text-decoration:none;cursor:pointer;}
-.taxfly-main-nav.nav-bar>.btn-nav.active{background:linear-gradient(135deg,#2563eb,#2563eb);color:#fff;box-shadow:0 6px 18px -6px #2563eb99;}
+.taxfly-main-nav.nav-bar>.btn-nav.active{background:var(--primary);color:var(--on-primary,#fff);box-shadow:0 6px 18px -6px #2563eb99;}
 .taxfly-main-nav .ni>svg {width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 .taxfly-main-nav .ni{display:flex;align-items:center;justify-content:center;line-height:1;}
 .taxfly-main-nav .more-lbl {font:800 10px 'DM Sans',sans-serif;color:inherit;}

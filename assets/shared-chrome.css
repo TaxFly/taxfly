@@ -31,4 +31,4 @@
 .drawer-btn:hover{background:var(--surface-2);border-color:var(--primary);}
 .lang-selector{display:flex;background:var(--input-bg);border-radius:var(--radius-sm);padding:4px;gap:4px;margin-bottom:14px;border:1.5px solid var(--border);}
 .lang-opt{flex:1;padding:8px 4px;border-radius:8px;border:none;background:transparent;cursor:pointer;font-size:.75rem;font-weight:800;color:var(--text-sub);font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;transition:var(--tr);}
-.lang-opt.active{background:var(--primary);color:white;}
+.lang-opt.active{background:var(--primary);color:var(--on-primary,#fff);}

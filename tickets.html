@@ -164,7 +164,7 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
         .preview-remove{position:absolute;top:-5px;right:-5px;width:18px;height:18px;border-radius:50%;background:var(--danger);color:white;border:none;cursor:pointer;font-size:.65rem;display:flex;align-items:center;justify-content:center;font-weight:900;}
         .btn{width:100%;padding:14px;border:none;border-radius:var(--radius-sm);font-family:inherit;font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px;}
         .btn:active{transform:scale(.97);}
-        .btn-primary{background:var(--primary);color:white;box-shadow:0 4px 14px rgba(37,99,235,.3);}
+        .btn-primary{background:var(--primary);color:var(--on-primary,#fff);box-shadow:0 4px 14px rgba(37,99,235,.3);}
         .btn-ghost{background:transparent;color:var(--text-sub);border:1.5px solid var(--border);}
 
         
@@ -202,13 +202,13 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
         .doc-link-dialog::backdrop{background:rgba(7,17,35,.65)}
         .doc-link-dialog h2{font-size:1.15rem;margin:0 0 7px}.doc-link-dialog p{color:var(--text-sub);font-size:.8rem;line-height:1.5}
         .doc-link-dialog label{display:block;margin:14px 0 6px;font-size:.76rem;font-weight:800}.doc-link-dialog select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);font:inherit}
-        .doc-link-suggestion{background:var(--primary-dim);border-radius:10px;padding:11px;margin:12px 0;font-size:.78rem}.doc-link-suggestion strong{display:block;margin-bottom:4px}.doc-link-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.doc-link-actions button{border:1px solid var(--border);border-radius:9px;padding:10px 12px;background:var(--surface-2);color:var(--text);font:inherit;font-weight:750;cursor:pointer}.doc-link-actions .doc-link-save{background:var(--primary);color:white;border-color:var(--primary)}
+        .doc-link-suggestion{background:var(--primary-dim);border-radius:10px;padding:11px;margin:12px 0;font-size:.78rem}.doc-link-suggestion strong{display:block;margin-bottom:4px}.doc-link-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.doc-link-actions button{border:1px solid var(--border);border-radius:9px;padding:10px 12px;background:var(--surface-2);color:var(--text);font:inherit;font-weight:750;cursor:pointer}.doc-link-actions .doc-link-save{background:var(--primary);color:var(--on-primary,#fff);border-color:var(--primary)}
         .doc-link-hint{font-size:.72rem;color:var(--text-sub);padding:8px 14px 10px}.doc-link-hint button{border:0;background:none;color:var(--primary);font:inherit;font-weight:800;cursor:pointer;padding:0;text-align:left}
         .viewer-actions{padding:10px 14px 28px;display:flex;gap:8px;flex-shrink:0;}
         .viewer-btn{flex:1;padding:12px;border-radius:10px;border:none;font-family:inherit;font-size:.78rem;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:var(--tr);}
-        .viewer-btn.share{background:var(--primary);color:white;width:100%;}
+        .viewer-btn.share{background:var(--primary);color:var(--on-primary,#fff);width:100%;}
         .viewer-btn.search-toggle{background:rgba(255,255,255,.1);color:white;}
-        .viewer-btn.search-toggle.active{background:var(--primary);color:white;}
+        .viewer-btn.search-toggle.active{background:var(--primary);color:var(--on-primary,#fff);}
         .viewer-btn.del{background:rgba(239,68,68,.12);color:var(--danger);border:1px solid rgba(239,68,68,.25);}        .lang-opt img{width:18px;border-radius:2px;}        .btn-danger-d{color:var(--danger)!important;border-color:rgba(239,68,68,.3)!important;}
         .share-wrap{flex:1;position:relative;}
         .share-menu{display:none;position:absolute;bottom:calc(100% + 10px);left:0;width:100%;min-width:190px;background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:6px;box-shadow:var(--shadow-lg);z-index:10;animation:ddIn .15s ease;}
@@ -245,6 +245,7 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
 <script src="assets/guide-pages.js" defer></script>
 <script src="assets/mascot.js" defer></script>
 <script src="assets/guide.js" defer></script>
+<link rel="stylesheet" href="assets/atardecer.css">
 </head>
 <body>
 
@@ -517,7 +518,7 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
         onblur="this.style.borderColor='var(--border)';this.style.boxShadow='none'"
         placeholder="••••" enterkeyhint="next">
       <div id="pinError" style="display:none;background:rgba(239,68,68,.1);border:1.5px solid var(--danger);border-radius:10px;padding:10px 12px;font-size:.78rem;font-weight:700;color:var(--danger);margin-bottom:12px;text-align:center;"></div>
-      <button onclick="confirmarPIN()" style="width:100%;padding:15px;border:none;border-radius:var(--radius-sm);background:var(--primary);color:white;font-family:inherit;font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;cursor:pointer;box-shadow:0 4px 14px rgba(37,99,235,.3);transition:.2s;" id="pinConfirmBtn">Guardar PIN</button>
+      <button onclick="confirmarPIN()" style="width:100%;padding:15px;border:none;border-radius:var(--radius-sm);background:var(--primary);color:var(--on-primary,#fff);font-family:inherit;font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;cursor:pointer;box-shadow:0 4px 14px rgba(37,99,235,.3);transition:.2s;" id="pinConfirmBtn">Guardar PIN</button>
     </div>
     <div id="pinStep2" style="display:none;text-align:center;padding:8px 0;">
       <div style="font-size:2.8rem;margin-bottom:10px;">✅</div>
@@ -535,7 +536,7 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
 #ai-bubble {
     position: fixed; bottom: 24px; left: 20px; z-index: 3000;
     width: 56px; height: 56px; border-radius: 50%; border: none; cursor: pointer;
-    background: linear-gradient(135deg,#2563eb,#1d4ed8);
+    background: var(--primary);
     box-shadow: 0 4px 20px rgba(37,99,235,0.45);
     display: flex; align-items: center; justify-content: center;
     transition: transform .2s, box-shadow .2s;
@@ -563,7 +564,7 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
 }
 #ai-header {
     display:flex; align-items:center; gap:10px; padding:12px 14px;
-    background: linear-gradient(135deg,#2563eb,#1d4ed8); flex-shrink:0;
+    background: var(--primary); flex-shrink:0;
 }
 #ai-header svg { width:22px; height:22px; flex-shrink:0; }
 .ai-header-text { flex:1; }
@@ -588,7 +589,7 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
 }
 @keyframes msgIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
 .ai-msg.user {
-    align-self:flex-end; background:#2563eb; color:white; border-bottom-right-radius:4px;
+    align-self:flex-end; background:var(--primary); color:var(--on-primary,#fff); border-bottom-right-radius:4px;
 }
 .ai-msg.bot {
     align-self:flex-start; background:var(--hover,#273548); color:var(--text,#e2e8f0);
@@ -630,7 +631,7 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
 }
 #ai-input:focus { border-color:#2563eb; }
 #ai-send {
-    width:36px; height:36px; border-radius:10px; border:none; background:#2563eb;
+    width:36px; height:36px; border-radius:10px; border:none; background:var(--primary);
     cursor:pointer; display:flex; align-items:center; justify-content:center;
     transition:background .15s, transform .1s; flex-shrink:0; align-self:flex-end;
 }

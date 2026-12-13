@@ -112,7 +112,7 @@ if (navigator.onLine) {
             cursor:pointer;transition:var(--tr);margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:8px;
         }
         .btn:active{transform:scale(.97);}
-        .btn-primary{background:var(--primary);color:white;box-shadow:0 4px 16px rgba(239,159,39,.4);}
+        .btn-primary{background:var(--primary);color:var(--on-primary,#fff);box-shadow:0 4px 16px rgba(239,159,39,.4);}
         .btn-primary:hover{background:var(--primary-dark);}
         .or-sep{display:flex;align-items:center;gap:10px;margin:2px 0 14px;color:var(--text-dim);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.6px;}
         .or-sep::before,.or-sep::after{content:"";flex:1;height:1px;background:var(--border);}
@@ -172,7 +172,7 @@ if (navigator.onLine) {
             display:flex;align-items:center;justify-content:center;
         }
         .pin-key:hover{background:var(--input-bg);border-color:var(--primary);}
-        .pin-key:active{transform:scale(.93);background:var(--primary);color:white;border-color:var(--primary);}
+        .pin-key:active{transform:scale(.93);background:var(--primary);color:var(--on-primary,#fff);border-color:var(--primary);}
         .pin-key.del{font-size:1.1rem;color:var(--text-sub);}
         .pin-key.empty{border:none;background:transparent;pointer-events:none;}
 
@@ -242,7 +242,7 @@ if (navigator.onLine) {
         .oi-step:last-of-type{ border-bottom:none; }
         .oi-step-num{
             width:22px;height:22px;border-radius:50%;flex-shrink:0;
-            background:var(--primary);color:white;
+            background:var(--primary);color:var(--on-primary,#fff);
             font-size:.7rem;font-weight:900;
             display:flex;align-items:center;justify-content:center;
             margin-top:1px;
@@ -315,6 +315,7 @@ window._splashMinEnd = Date.now() + (matchMedia("(prefers-reduced-motion: reduce
     <link rel="stylesheet" href="assets/ux.css">
     <script src="assets/ux.js" defer></script>
 <link rel="stylesheet" href="assets/app-shell.css">
+<link rel="stylesheet" href="assets/atardecer.css">
 </head>
 <body>
 

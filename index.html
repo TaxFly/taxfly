@@ -84,7 +84,7 @@ document.addEventListener("DOMContentLoaded", function() {
         .btn-nav-set:hover{border-color:var(--primary);}
 
         
-        .greeting-banner{background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 55%,#7c3aed 100%);color:white;border-radius:var(--radius);padding:18px 20px 16px;margin-bottom:14px;box-shadow:0 8px 28px rgba(37,99,235,.28);position:relative;overflow:hidden;}
+        .greeting-banner{background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 55%,#7c3aed 100%);color:var(--on-primary,#fff);border-radius:var(--radius);padding:18px 20px 16px;margin-bottom:14px;box-shadow:0 8px 28px rgba(37,99,235,.28);position:relative;overflow:hidden;}
         .greeting-banner::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.06);pointer-events:none;}
         .greeting-banner::after{content:'✈️';position:absolute;right:14px;bottom:-8px;font-size:4.2rem;opacity:.18;transform:rotate(-15deg);pointer-events:none;}
         .greeting-sub{font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;opacity:.75;margin-bottom:3px;}
@@ -100,7 +100,7 @@ document.addEventListener("DOMContentLoaded", function() {
         .qi-label{font-size:.58rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--text-sub);text-align:center;line-height:1.2;}
 
         
-        .widget-budget{background:linear-gradient(135deg,var(--primary),var(--accent));color:white;border-radius:var(--radius-sm);padding:16px 18px;box-shadow:0 6px 20px rgba(37,99,235,.25);margin-bottom:14px;cursor:pointer;transition:var(--tr);}
+        .widget-budget{background:linear-gradient(135deg,var(--primary),var(--accent));color:var(--on-primary,#fff);border-radius:var(--radius-sm);padding:16px 18px;box-shadow:0 6px 20px rgba(37,99,235,.25);margin-bottom:14px;cursor:pointer;transition:var(--tr);}
         .widget-budget.is-over{background:linear-gradient(135deg,#dc2626,#ef4444);box-shadow:0 6px 20px rgba(220,38,38,.25);}
         .widget-budget:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(37,99,235,.3);}
         .widget-budget:active{transform:scale(.98);}
@@ -214,7 +214,7 @@ document.addEventListener("DOMContentLoaded", function() {
         .drawer-section-label{font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--text-dim);margin-bottom:8px;display:block;}
         .lang-selector{display:flex;background:var(--input-bg);border-radius:var(--radius-sm);padding:4px;gap:4px;margin-bottom:14px;border:1.5px solid var(--border);}
         .lang-opt{flex:1;padding:8px 4px;border-radius:8px;border:none;background:transparent;cursor:pointer;font-size:.75rem;font-weight:800;color:var(--text-sub);font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;transition:var(--tr);}
-        .lang-opt.active{background:var(--primary);color:white;}
+        .lang-opt.active{background:var(--primary);color:var(--on-primary,#fff);}
         .drawer-btn{width:100%;padding:12px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--input-bg);color:var(--text);cursor:pointer;font-weight:700;margin-bottom:8px;font-size:.85rem;text-align:left;font-family:inherit;transition:var(--tr);display:flex;align-items:center;gap:10px;}
         .drawer-btn:hover{background:var(--surface-2);border-color:var(--primary);}
         .btn-danger{color:var(--danger)!important;border-color:rgba(239,68,68,.3)!important;}
@@ -252,6 +252,7 @@ document.addEventListener("DOMContentLoaded", function() {
 <script src="assets/guide-pages.js" defer></script>
 <script src="assets/mascot.js" defer></script>
 <script src="assets/guide.js" defer></script>
+<link rel="stylesheet" href="assets/atardecer.css">
 </head>
 <body>
 <div class="wrap">

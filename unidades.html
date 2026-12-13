@@ -161,7 +161,7 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
         .farma-stores{display:flex;gap:5px;flex-wrap:wrap;margin-top:2px;}
         .farma-store{font-size:.6rem;font-weight:800;padding:2px 7px;border-radius:6px;background:var(--surface);border:1px solid var(--border);color:var(--text-sub);}
         .cat-filter-btn{padding:5px 12px;border-radius:20px;border:1.5px solid var(--border);background:var(--surface);color:var(--text-sub);font-size:.68rem;font-weight:800;cursor:pointer;transition:var(--tr);text-transform:uppercase;letter-spacing:.3px;white-space:nowrap;}
-        .cat-filter-btn.active{background:var(--primary);color:white;border-color:var(--primary);}
+        .cat-filter-btn.active{background:var(--primary);color:var(--on-primary,#fff);border-color:var(--primary);}
         @keyframes farmaIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
         .farma-card{animation:farmaIn .2s ease both;}
         
@@ -179,8 +179,8 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
         .abrev-uso{font-size:.68rem;font-weight:600;color:var(--text-sub);margin-top:3px;line-height:1.4;}
         .frases-cat-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px;}
         .frases-tab{padding:4px 11px;border-radius:20px;border:1.5px solid var(--border);background:var(--surface);color:var(--text-sub);font-size:.65rem;font-weight:800;cursor:pointer;transition:var(--tr);text-transform:uppercase;letter-spacing:.3px;white-space:nowrap;}
-        .frases-tab.active{background:var(--primary);color:white;border-color:var(--primary);}
-        .frases-tab.abrev-active{background:var(--accent);color:white;border-color:var(--accent);}
+        .frases-tab.active{background:var(--primary);color:var(--on-primary,#fff);border-color:var(--primary);}
+        .frases-tab.abrev-active{background:var(--accent);color:var(--on-primary,#fff);border-color:var(--accent);}
     </style>
     <link rel="stylesheet" href="assets/ui.css">
 <script defer src="assets/autofill.js"></script>
@@ -197,6 +197,7 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
 <script src="assets/guide-pages.js" defer></script>
 <script src="assets/mascot.js" defer></script>
 <script src="assets/guide.js" defer></script>
+<link rel="stylesheet" href="assets/atardecer.css">
 </head>
 <body>
 
@@ -495,7 +496,7 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
         onblur="this.style.borderColor='var(--border)';this.style.boxShadow='none'"
         placeholder="••••" enterkeyhint="next">
       <div id="pinError" style="display:none;background:rgba(239,68,68,.1);border:1.5px solid var(--danger);border-radius:10px;padding:10px 12px;font-size:.78rem;font-weight:700;color:var(--danger);margin-bottom:12px;text-align:center;"></div>
-      <button onclick="confirmarPIN()" style="width:100%;padding:15px;border:none;border-radius:var(--radius-sm);background:var(--primary);color:white;font-family:inherit;font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;cursor:pointer;box-shadow:0 4px 14px rgba(37,99,235,.3);transition:.2s;" id="pinConfirmBtn">Guardar PIN</button>
+      <button onclick="confirmarPIN()" style="width:100%;padding:15px;border:none;border-radius:var(--radius-sm);background:var(--primary);color:var(--on-primary,#fff);font-family:inherit;font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;cursor:pointer;box-shadow:0 4px 14px rgba(37,99,235,.3);transition:.2s;" id="pinConfirmBtn">Guardar PIN</button>
     </div>
     <div id="pinStep2" style="display:none;text-align:center;padding:8px 0;">
       <div style="font-size:2.8rem;margin-bottom:10px;">✅</div>

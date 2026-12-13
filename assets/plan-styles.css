@@ -181,7 +181,7 @@ body {
 .tab .nav-date, .nav-btn .nav-date { font-size: 10px; font-weight: 700; font-family: 'DM Sans', sans-serif; }
 .tab.active, .nav-btn.active {
   background: var(--theme-accent);
-  color: #fff;
+  color:var(--on-primary,#fff);
   box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--theme-accent) 65%, transparent);
 }
 .tab.active span:first-child, .nav-btn.active span:first-child { transform: translateY(-1px) scale(1.05); }
@@ -232,7 +232,7 @@ body {
   cursor: pointer; font-size: .72rem; font-weight: 800; color: var(--muted); font-family: 'DM Sans', sans-serif;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; transition: var(--tr);
 }
-.theme-opt.active { background: var(--theme-accent); color: #fff; box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--theme-accent) 60%, transparent); }
+.theme-opt.active { background: var(--theme-accent); color:var(--on-primary,#fff); box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--theme-accent) 60%, transparent); }
 .drawer-close-btn {
   margin-top: auto; background: var(--surface2); border: 1px solid var(--border); color: var(--text);
   border-radius: var(--radius-sm); padding: 11px; font-family: 'DM Sans', sans-serif; font-size: .8rem;
@@ -776,7 +776,7 @@ body {
   bottom: calc(20px + env(safe-area-inset-bottom, 0px));
   right: 20px;
   background: linear-gradient(135deg, var(--theme-accent), var(--theme-accent2));
-  color: #fff;
+  color:var(--on-primary,#fff);
   font-family: 'DM Sans', sans-serif;
   font-size: 13px;
   font-weight: 700;
@@ -858,7 +858,7 @@ body {
 .modal-actions { display: flex; gap: 8px; margin-top: 14px; justify-content: flex-end; }
 .mbtn-primary {
   background: linear-gradient(135deg, var(--theme-accent), var(--theme-accent2));
-  color: #fff;
+  color:var(--on-primary,#fff);
   border: none;
   border-radius: 9px;
   padding: 9px 16px;
@@ -964,7 +964,7 @@ body {
 }
 .outlets-stab.active {
   background: var(--theme-accent);
-  color: #fff;
+  color:var(--on-primary,#fff);
   border-color: var(--theme-accent);
 }
 .outlets-day-tabs {
@@ -1016,41 +1016,41 @@ body {
 
 
 body.theme-outlets { --theme-accent: #2563eb; --theme-accent2: #7c3aed; }
-body.theme-outlets .header { border-bottom-color: rgba(37,99,235,0.18); }
-body.theme-outlets .header-title .ht-accent { color: #2563eb; }
+body.theme-outlets .header { border-bottom-color: var(--primary-dim); }
+body.theme-outlets .header-title .ht-accent { color: var(--primary); }
 
 
 body.theme-comidas { --theme-accent: #10b981; --theme-accent2: #059669; }
-body.theme-comidas .header { border-bottom-color: rgba(16,185,129,0.2); }
-body.theme-comidas .header-title .ht-accent { color: #10b981; }
+body.theme-comidas .header { border-bottom-color: var(--primary-dim); }
+body.theme-comidas .header-title .ht-accent { color: var(--primary); }
 
 
 body.theme-walmart { --theme-accent: #0ea5e9; --theme-accent2: #0284c7; }
-body.theme-walmart .header { border-bottom-color: rgba(14,165,233,0.2); }
-body.theme-walmart .header-title .ht-accent { color: #0ea5e9; }
-body.theme-walmart .wm-stat-val { color: #0ea5e9; }
-body.theme-walmart .wm-total-val { color: #0ea5e9; }
-body.theme-walmart .wm-progress-bar-fill { background: #0ea5e9; }
-body.theme-walmart .wm-item-price { color: #0ea5e9; }
-body.theme-walmart .wm-section-count { background: rgba(14,165,233,0.1); color: #0ea5e9; }
+body.theme-walmart .header { border-bottom-color: var(--primary-dim); }
+body.theme-walmart .header-title .ht-accent { color: var(--primary); }
+body.theme-walmart .wm-stat-val { color: var(--primary); }
+body.theme-walmart .wm-total-val { color: var(--primary); }
+body.theme-walmart .wm-progress-bar-fill { background: var(--primary); }
+body.theme-walmart .wm-item-price { color: var(--primary); }
+body.theme-walmart .wm-section-count { background: var(--primary-dim); color: var(--primary); }
 
-body.theme-comidas .mbtn.msave { border-color: #10b981; color: #10b981; }
-body.theme-comidas .mbtn.msave:hover { background: rgba(16,185,129,.1); }
-body.theme-comidas .meal-cell-text:hover { color: #10b981; }
-body.theme-comidas .snack-chip-add:hover { border-color: #10b981; color: #10b981; }
-body.theme-comidas .snack-field:focus { border-color: #10b981; }
-body.theme-comidas .notes-ta:focus { border-color: #10b981; color: var(--text); }
-body.theme-comidas .mform-group input:focus, body.theme-comidas .mform-group select:focus { border-color: #10b981; }
+body.theme-comidas .mbtn.msave { border-color: var(--primary); color: var(--primary); }
+body.theme-comidas .mbtn.msave:hover { background: var(--primary-dim); }
+body.theme-comidas .meal-cell-text:hover { color: var(--primary); }
+body.theme-comidas .snack-chip-add:hover { border-color: var(--primary); color: var(--primary); }
+body.theme-comidas .snack-field:focus { border-color: var(--primary); }
+body.theme-comidas .notes-ta:focus { border-color: var(--primary); color: var(--text); }
+body.theme-comidas .mform-group input:focus, body.theme-comidas .mform-group select:focus { border-color: var(--primary); }
 
-body.theme-comidas .outlets-stab.active { background: #10b981; color: #fff; border-color: #10b981; }
+body.theme-comidas .outlets-stab.active { background: var(--primary); color:var(--on-primary,#fff); border-color: var(--primary); }
 
 
-body.theme-parques { --theme-accent: #8b5cf6; --theme-accent2: #7c3aed; }
-body.theme-parques .header { border-bottom-color: rgba(139,92,246,0.2); }
-body.theme-parques .header-title .ht-accent { color: #8b5cf6; }
-body.theme-parques .tab.active { background: #8b5cf6; color: #fff; border-color: #8b5cf6; }
-body.theme-parques .nav-btn.active { background: #8b5cf6; color: #fff; border-color: #8b5cf6; }
-body.theme-parques .global-counter { color: #8b5cf6; border-color: rgba(139,92,246,0.25); }
+body.theme-parques { --theme-accent: var(--primary); --theme-accent2: #7c3aed; }
+body.theme-parques .header { border-bottom-color: var(--primary-dim); }
+body.theme-parques .header-title .ht-accent { color: var(--primary); }
+body.theme-parques .tab.active { background: var(--primary); color:var(--on-primary,#fff); border-color: var(--primary); }
+body.theme-parques .nav-btn.active { background: var(--primary); color:var(--on-primary,#fff); border-color: var(--primary); }
+body.theme-parques .global-counter { color: var(--primary); border-color: var(--primary-dim); }
 
 
 .parques-panel { padding: 12px 0 20px; }
@@ -1074,7 +1074,7 @@ body.theme-parques .global-counter { color: #8b5cf6; border-color: rgba(139,92,2
   font-family: 'DM Sans', sans-serif;
   font-size: var(--fs-xl);
   font-weight: 800;
-  color: #8b5cf6;
+  color: var(--primary);
   line-height: 1;
 }
 .parques-global-lbl {
@@ -1101,7 +1101,7 @@ body.theme-parques .global-counter { color: #8b5cf6; border-color: rgba(139,92,2
 }
 .parques-prog-fill {
   height: 100%;
-  background: #8b5cf6;
+  background: var(--primary);
   border-radius: 2px;
   transition: width .4s cubic-bezier(.4,0,.2,1);
 }
@@ -1118,7 +1118,7 @@ body.theme-parques .global-counter { color: #8b5cf6; border-color: rgba(139,92,2
   color: var(--muted);
   box-shadow: var(--shadow);
 }
-.parques-search-wrap:focus-within { border-color: #8b5cf6; color: #8b5cf6; }
+.parques-search-wrap:focus-within { border-color: var(--primary); color: var(--primary); }
 .parques-search-input {
   flex: 1;
   border: none;
@@ -1155,7 +1155,7 @@ body.theme-parques .global-counter { color: #8b5cf6; border-color: rgba(139,92,2
   transition: all .2s;
   letter-spacing: .3px;
 }
-.parques-filter-btn.active { background: #8b5cf6; color: #fff; border-color: #8b5cf6; }
+.parques-filter-btn.active { background: var(--primary); color: var(--on-primary,#fff); border-color: var(--primary); }
 .park-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1273,7 +1273,7 @@ body.theme-parques .global-counter { color: #8b5cf6; border-color: rgba(139,92,2
   transition: all .15s;
 }
 .park-attr-item.pk-done .park-attr-name { color: var(--muted); text-decoration: line-through; }
-.park-attr-height { font-size: 10px; color: #8b5cf6; font-weight: 600; margin-top: 2px; }
+.park-attr-height { font-size: 10px; color: var(--primary); font-weight: 600; margin-top: 2px; }
 .pk-loc-btn { color: var(--muted); }
 .pk-loc-btn.pk-loc-missing { color: #f59e0b; opacity: 0.75; }
 .pk-loc-btn.pk-loc-missing:hover { opacity: 1; }
@@ -1374,7 +1374,7 @@ body.theme-parques .global-counter { color: #8b5cf6; border-color: rgba(139,92,2
 }
 .confirm-btn-ok.safe {
   background: var(--theme-accent);
-  color: #fff;
+  color:var(--on-primary,#fff);
 }
 
 
@@ -1431,7 +1431,7 @@ body.theme-parques .global-counter { color: #8b5cf6; border-color: rgba(139,92,2
   font-size: 9px;
   font-weight: 800;
   letter-spacing: .5px;
-  color: #fff;
+  color:var(--on-primary,#fff);
   background: var(--theme-accent);
   border-radius: 999px;
   padding: 3px 7px;
@@ -1575,7 +1575,7 @@ body.theme-reservas { --theme-accent:#6366f1; --theme-accent2:#2563eb; }
 .reservation-meta b { color:var(--text); }
 .reservation-notes { margin:8px 0 0; color:var(--muted); font-size:12px; white-space:pre-wrap; }
 .reservation-footer { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:12px; }
-.reservation-footer a { background:var(--theme-accent); border-color:var(--theme-accent); color:#fff; }
+.reservation-footer a { background:var(--theme-accent); border-color:var(--theme-accent); color:var(--on-primary,#fff); }
 .reservation-footer a:hover { color:#fff; filter:brightness(1.1); }
 .reservation-footer .reservation-map-link { background:var(--surface2); border-color:var(--border2); color:var(--text); }
 .reservation-footer .reservation-map-link:hover { color:var(--theme-accent); border-color:var(--theme-accent); filter:none; }
@@ -1590,7 +1590,7 @@ body.theme-reservas { --theme-accent:#6366f1; --theme-accent2:#2563eb; }
 .reservation-form label small { color:var(--muted); font-weight:500; line-height:1.4; }
 .reservation-form-dates { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
 .reservation-form-actions { display:flex; justify-content:flex-end; gap:8px; }
-.reservation-form-actions button[type=submit] { background:var(--theme-accent); border-color:var(--theme-accent); color:#fff; }
+.reservation-form-actions button[type=submit] { background:var(--theme-accent); border-color:var(--theme-accent); color:var(--on-primary,#fff); }
 @media (max-width:600px) { .reservation-group { padding:14px; } .reservation-form { padding:12px; } .reservation-form-dates { grid-template-columns:1fr; } }
 @media (max-width:480px) { .nav-bar-wrap { padding-left:8px; padding-right:8px; } .nav-bar { padding:4px; } .tab { padding:8px 2px; } .tab .nav-date { font-size:9px; letter-spacing:-.2px; } #nav-walmart .nav-date { font-size:8px; } }
 @media (min-width: 760px) {
@@ -1627,7 +1627,7 @@ body.theme-reservas { --theme-accent:#6366f1; --theme-accent2:#2563eb; }
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
+  color:var(--on-primary,#fff);
   font-weight: 800;
   font-size: 15px;
   font-family: 'DM Sans', sans-serif;
@@ -1866,7 +1866,7 @@ body::before {
 .trip-manager-destinations>span { color:var(--muted, #94a3b8); font-weight:700; white-space:nowrap; }
 .trip-manager-options { display:flex; gap:7px; flex-wrap:wrap; }
 .trip-manager .trip-manager-options button { padding:6px 10px; border-radius:999px; font-weight:700; }
-.trip-manager .trip-manager-options button.active { background:#2563eb; border-color:#2563eb; color:#fff; }
+.trip-manager .trip-manager-options button.active { background:var(--primary); border-color:#2563eb; color:var(--on-primary,#fff); }
 .trip-manager-weather { display:inline-flex; align-items:center; min-height:28px; margin-left:auto; color:var(--text, #fff); font-size:12px; font-weight:700; }
 @media (max-width:420px) { .trip-manager-heading { padding:12px; } .trip-manager-edit { padding:9px; } .trip-manager-edit span { display:none; } .trip-manager-destinations { padding:10px 12px 12px; } }
 @media (max-width:600px) { .trip-manager-weather { flex-basis:100%; margin-left:0; } }
@@ -1894,7 +1894,7 @@ a, a:visited, a:hover, a:focus, a:active { text-decoration: none !important; }
 .trip-modal .trip-dates>* { flex:1; min-width:0; }
 .trip-modal-actions { justify-content:flex-end; }
 .trip-modal-actions button { border:0; border-radius:9px; padding:10px 14px; cursor:pointer; }
-.trip-modal-actions button[type=submit] { background:#2563eb; color:#fff; }
+.trip-modal-actions button[type=submit] { background:var(--primary); color:var(--on-primary,#fff); }
 .trip-new-fields[hidden] { display:none; }
 .trip-manager-actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px; }
 .trip-manager-actions>button,.trip-archived-item button { border:1px solid rgba(148,163,184,.35); background:transparent; color:inherit; border-radius:8px; padding:6px 9px; font:inherit; cursor:pointer; }
@@ -1911,7 +1911,7 @@ a, a:visited, a:hover, a:focus, a:active { text-decoration: none !important; }
 
 
 /* Supermercado: registrar como gasto */
-.wm-register-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin: 4px 0 8px; padding: 11px 14px; border: 0; border-radius: var(--radius-sm); background: var(--accent, #2563eb); color: #fff; font: 600 13px 'DM Sans', sans-serif; cursor: pointer; transition: opacity .2s, transform .1s; }
+.wm-register-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin: 4px 0 8px; padding: 11px 14px; border: 0; border-radius: var(--radius-sm); background: var(--accent, #2563eb); color:var(--on-primary,#fff); font: 600 13px 'DM Sans', sans-serif; cursor: pointer; transition: opacity .2s, transform .1s; }
 .wm-register-btn:active { transform: scale(.98); }
 .wm-register-btn:disabled { opacity: .4; cursor: not-allowed; }
 .wm-toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); background: #111827; color: #fff; padding: 10px 18px; border-radius: 999px; font: 600 13px 'DM Sans', sans-serif; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 10000; box-shadow: 0 6px 20px rgba(0,0,0,.25); }

@@ -44,7 +44,7 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
         input::placeholder{color:var(--text-dim);font-weight:500;}
         .input-group{margin-bottom:12px;}
 
-        .budget-card{background:linear-gradient(135deg,var(--primary),var(--accent));color:white;padding:20px 22px;border-radius:var(--radius);width:100%;margin-bottom:14px;box-shadow:0 8px 24px rgba(37,99,235,.3);transition:background .4s ease,box-shadow .4s ease;}
+        .budget-card{background:linear-gradient(135deg,var(--primary),var(--accent));color:var(--on-primary,#fff);padding:20px 22px;border-radius:var(--radius);width:100%;margin-bottom:14px;box-shadow:0 8px 24px rgba(37,99,235,.3);transition:background .4s ease,box-shadow .4s ease;}
         .budget-card.bc-over{background:linear-gradient(135deg,#dc2626,#9f1239);box-shadow:0 8px 24px rgba(220,38,38,.3);}
         .bc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;min-height:22px;}
         .bc-trip{font-size:.65rem;font-weight:800;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:999px;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
@@ -110,7 +110,7 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
 
         .btn{width:100%;padding:14px;border:none;border-radius:var(--radius-sm);font-family:inherit;font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;}
         .btn:active{transform:scale(.97);}
-        .btn-primary{background:var(--primary);color:white;box-shadow:0 4px 14px rgba(37,99,235,.3);}
+        .btn-primary{background:var(--primary);color:var(--on-primary,#fff);box-shadow:0 4px 14px rgba(37,99,235,.3);}
         .btn-cyan{background:var(--cyan);color:white;box-shadow:0 4px 14px rgba(14,165,233,.3);}
         .btn-ghost{background:transparent;color:var(--text-sub);border:1.5px solid var(--border);}
 
@@ -319,7 +319,7 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
         .comp-cat-strip::-webkit-scrollbar{display:none;}
         .comp-cat-chip{padding:6px 12px;border-radius:20px;border:1.5px solid var(--border);background:var(--input-bg);font-size:.7rem;font-weight:700;cursor:pointer;transition:var(--tr);color:var(--text-sub);font-family:inherit;white-space:nowrap;flex-shrink:0;}
         .comp-cat-chip.sel{border-color:var(--primary);background:var(--primary-dim);color:var(--primary);}
-        .btn-compare{width:100%;padding:14px;border:none;border-radius:var(--radius-sm);font-family:inherit;font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--primary),var(--accent));color:white;box-shadow:0 4px 14px rgba(37,99,235,.3);}
+        .btn-compare{width:100%;padding:14px;border:none;border-radius:var(--radius-sm);font-family:inherit;font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--primary),var(--accent));color:var(--on-primary,#fff);box-shadow:0 4px 14px rgba(37,99,235,.3);}
         .btn-compare:active{transform:scale(.97);}
         .btn-compare:disabled{opacity:.55;cursor:not-allowed;transform:none;}
         .comp-result{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);margin-bottom:14px;overflow:hidden;animation:fadeUp .3s ease;}
@@ -348,7 +348,7 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
         .comp-add-btn:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-dim);}        .lang-opt img{width:18px;border-radius:2px;}        .btn-danger{color:var(--danger)!important;border-color:rgba(239,68,68,.3)!important;}
 
         
-        .btn-export{width:100%;padding:14px;border:none;border-radius:var(--radius-sm);font-family:inherit;font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;background:linear-gradient(135deg,var(--primary),var(--accent));color:white;box-shadow:0 4px 18px rgba(37,99,235,.35);}
+        .btn-export{width:100%;padding:14px;border:none;border-radius:var(--radius-sm);font-family:inherit;font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;background:linear-gradient(135deg,var(--primary),var(--accent));color:var(--on-primary,#fff);box-shadow:0 4px 18px rgba(37,99,235,.35);}
         .btn-export:active{transform:scale(.97);}
         .btn-export:disabled{opacity:.6;cursor:not-allowed;transform:none;}
         
@@ -356,7 +356,7 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
         .ec-header{background:linear-gradient(135deg,#1e3a8a,#4c1d95);padding:22px 22px 18px;display:flex;align-items:center;justify-content:space-between;}
         .ec-logo{display:flex;align-items:center;gap:9px;font-size:1.25rem;font-weight:900;color:white;letter-spacing:-.4px;}
         .ec-date{font-size:.68rem;font-weight:700;color:rgba(255,255,255,.65);text-align:right;}
-        .ec-budget-row{background:linear-gradient(135deg,#2563eb,#7c3aed);padding:18px 22px;display:flex;align-items:center;justify-content:space-between;}
+        .ec-budget-row{background:var(--primary);padding:18px 22px;display:flex;align-items:center;justify-content:space-between;}
         .ec-budget-lbl{font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.8);margin-bottom:4px;}
         .ec-budget-val{font-size:2rem;font-weight:900;color:white;}
         .ec-budget-rest{text-align:right;}
@@ -426,7 +426,7 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
         .ocr-item-name{font-weight:600;color:var(--text);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:8px;}
         .ocr-item-price{font-weight:800;color:var(--text-sub);flex-shrink:0;}
         .ocr-btns{display:flex;gap:8px;}
-        .ocr-btn-confirm{flex:1;padding:13px;border:none;border-radius:12px;background:var(--primary);color:white;font-family:inherit;font-size:.85rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(37,99,235,.3);transition:.2s;}
+        .ocr-btn-confirm{flex:1;padding:13px;border:none;border-radius:12px;background:var(--primary);color:var(--on-primary,#fff);font-family:inherit;font-size:.85rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(37,99,235,.3);transition:.2s;}
         .ocr-btn-confirm:active{transform:scale(.97);}
         .ocr-btn-cancel{padding:13px 16px;border:1.5px solid var(--border);border-radius:12px;background:transparent;color:var(--text-sub);font-family:inherit;font-size:.85rem;font-weight:700;cursor:pointer;transition:.2s;}
 
@@ -552,6 +552,7 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
 <script src="assets/guide-pages.js" defer></script>
 <script src="assets/mascot.js" defer></script>
 <script src="assets/guide.js" defer></script>
+<link rel="stylesheet" href="assets/atardecer.css">
 </head>
 <body>
 <div id="offline-toast" role="status" aria-live="polite">
@@ -864,13 +865,13 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
                     onkeydown="if(event.key==='Enter')compBuscar()"
                     oninput="compActualizarLinks();compToggleIABtn()">
                 <button onclick="compBuscar()" id="btn-comp-buscar"
-                    style="padding:0 18px;border:none;border-radius:var(--radius-sm);background:var(--primary);color:white;font-weight:800;font-size:1rem;cursor:pointer;flex-shrink:0;transition:.2s;font-family:inherit;">
+                    style="padding:0 18px;border:none;border-radius:var(--radius-sm);background:var(--primary);color:var(--on-primary,#fff);font-weight:800;font-size:1rem;cursor:pointer;flex-shrink:0;transition:.2s;font-family:inherit;">
                     🔍
                 </button>
             </div>
             <div id="comp-ai-btn-wrap" style="margin-top:10px;display:none;">
                 <button onclick="compAnalizarIA()" id="btn-comp-ia"
-                    style="width:100%;padding:11px;border:none;border-radius:var(--radius-sm);background:linear-gradient(135deg,var(--primary),var(--accent));color:white;font-weight:800;font-size:.82rem;cursor:pointer;transition:.2s;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;">
+                    style="width:100%;padding:11px;border:none;border-radius:var(--radius-sm);background:linear-gradient(135deg,var(--primary),var(--accent));color:var(--on-primary,#fff);font-weight:800;font-size:.82rem;cursor:pointer;transition:.2s;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;">
                     <span>🤖</span> <span>Analizar con IA — ¿Dónde conviene comprarlo?</span>
                 </button>
             </div>
@@ -918,7 +919,7 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
         onblur="this.style.borderColor='var(--border)';this.style.boxShadow='none'"
         placeholder="••••">
       <div id="pinError" style="display:none;background:rgba(239,68,68,.1);border:1.5px solid var(--danger);border-radius:10px;padding:10px 12px;font-size:.78rem;font-weight:700;color:var(--danger);margin-bottom:12px;text-align:center;"></div>
-      <button onclick="confirmarPIN()" style="width:100%;padding:15px;border:none;border-radius:var(--radius-sm);background:var(--primary);color:white;font-family:inherit;font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;cursor:pointer;box-shadow:0 4px 14px rgba(37,99,235,.3);transition:.2s;" id="pinConfirmBtn">Guardar PIN</button>
+      <button onclick="confirmarPIN()" style="width:100%;padding:15px;border:none;border-radius:var(--radius-sm);background:var(--primary);color:var(--on-primary,#fff);font-family:inherit;font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px;cursor:pointer;box-shadow:0 4px 14px rgba(37,99,235,.3);transition:.2s;" id="pinConfirmBtn">Guardar PIN</button>
     </div>
 
     

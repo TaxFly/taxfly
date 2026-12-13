@@ -162,7 +162,7 @@ h1 span{color:var(--theme-accent)}
 .nav-bar button > span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nav-bar button .ic{transition:transform .2s}
 .nav-bar button[aria-selected="true"]{
-  background:var(--theme-accent);color:#fff;
+  background:var(--theme-accent);color:var(--on-primary,#fff);
   box-shadow:0 4px 14px -4px color-mix(in srgb,var(--theme-accent) 65%,transparent);
 }
 .nav-bar button[aria-selected="true"] .ic{transform:translateY(-1px) scale(1.05)}
@@ -178,7 +178,7 @@ h1 span{color:var(--theme-accent)}
 .btn:hover{border-color:var(--border2)}
 .btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.55;cursor:default}
-.btn.primary{background:var(--theme-accent);border-color:var(--theme-accent);color:#fff;box-shadow:var(--glow-soft)}
+.btn.primary{background:var(--theme-accent);border-color:var(--theme-accent);color:var(--on-primary,#fff);box-shadow:var(--glow-soft)}
 .btn.on{background:color-mix(in srgb,var(--green) 14%,var(--surface));border-color:var(--green);color:color-mix(in srgb,var(--green) 75%,var(--text))}
 .btn.danger{color:var(--danger);border-color:transparent;background:transparent;padding-left:0}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
@@ -186,7 +186,7 @@ h1 span{color:var(--theme-accent)}
   position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:150;
   display:inline-flex;align-items:center;gap:7px;padding:14px 20px;border:0;border-radius:999px;cursor:pointer;
   background:linear-gradient(135deg,var(--theme-accent),color-mix(in srgb,var(--theme-accent) 72%,#000));
-  color:#fff;font-size:14.5px;font-weight:800;letter-spacing:-.1px;
+  color:var(--on-primary,#fff);font-size:14.5px;font-weight:800;letter-spacing:-.1px;
   box-shadow:0 10px 28px -8px color-mix(in srgb,var(--theme-accent) 70%,transparent);transition:var(--tr);
 }
 .fab:active{transform:scale(.95)}
@@ -213,7 +213,7 @@ h1 span{color:var(--theme-accent)}
 }
 .chips button .n{font-size:11.5px;opacity:.7;font-weight:800}
 .chips button[aria-pressed="true"]{
-  background:var(--theme-accent);border-color:var(--theme-accent);color:#fff;
+  background:var(--theme-accent);border-color:var(--theme-accent);color:var(--on-primary,#fff);
   box-shadow:0 4px 14px -4px color-mix(in srgb,var(--theme-accent) 60%,transparent);
 }
 .chips.small{margin-top:-4px}
@@ -441,14 +441,14 @@ label.f input:focus,label.f textarea:focus{outline:none;border-color:var(--theme
 .settings-drawer.open{right:0}
 .settings-profile-avatar{
   width:38px;height:38px;border-radius:50%;background:var(--theme-accent);background-size:cover;background-position:center;
-  flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--on-primary,#fff);font-weight:800;font-size:15px;
 }
 .theme-selector{display:flex;background:var(--surface2);border-radius:var(--radius-sm);padding:4px;gap:4px;border:1px solid var(--border)}
 .theme-opt{
   flex:1;padding:8px 4px;border-radius:8px;border:none;background:transparent;cursor:pointer;font-size:.72rem;font-weight:800;color:var(--muted);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:var(--tr);
 }
-.theme-opt.active{background:var(--theme-accent);color:#fff;box-shadow:0 4px 12px -4px color-mix(in srgb,var(--theme-accent) 60%,transparent)}
+.theme-opt.active{background:var(--theme-accent);color:var(--on-primary,#fff);box-shadow:0 4px 12px -4px color-mix(in srgb,var(--theme-accent) 60%,transparent)}
 #settingsDrawer .sx-head{display:flex;align-items:center;justify-content:space-between;padding:calc(18px + env(safe-area-inset-top,0px)) 18px 10px;flex-shrink:0}
 #settingsDrawer .sx-title{font-size:1.15rem;font-weight:900;color:var(--text);letter-spacing:-.2px}
 #settingsDrawer .sx-x{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--border);background:var(--surface2);color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
@@ -521,6 +521,7 @@ label.f input:focus,label.f textarea:focus{outline:none;border-color:var(--theme
 <script src="assets/guide-pages.js" defer></script>
 <script src="assets/mascot.js" defer></script>
 <script src="assets/guide.js" defer></script>
+<link rel="stylesheet" href="assets/atardecer.css">
 </head>
 <body data-sec="accesorios">
 <header class="header">
