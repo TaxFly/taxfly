@@ -2507,10 +2507,16 @@ window.saveCartAsExpense = async () => {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2
   });
+  const catOf = { general: "🛍️ Compras", tech: "🛍️ Compras", food: "🍔 Comida", med: "💊 Farmacia", clothing: "👟 Ropa" };
+  const catCount = {};
+  cartItems.forEach(it => { const c = catOf[it.category] || "🛍️ Compras"; catCount[c] = (catCount[c] || 0) + it.price; });
+  const cartCat = Object.keys(catCount).sort((a, b) => catCount[b] - catCount[a])[0] || "🛍️ Compras";
+  const nProd = cartItems.length;
+  const prodLbl = lang === "en" ? (nProd === 1 ? "item" : "items") : lang === "pt" ? (nProd === 1 ? "produto" : "produtos") : (nProd === 1 ? "producto" : "productos");
   const gastoData = {
-    nombre: store,
+    nombre: `${store.trim()} · ${nProd} ${prodLbl}`,
     valor: total,
-    cat: "🍔 Comida",
+    cat: cartCat,
     fecha: Date.now(),
     thumb: "",
     tripId: currentUser && perfilId ? window.TripContext.assign(currentUser.uid, perfilId) : "orlando"

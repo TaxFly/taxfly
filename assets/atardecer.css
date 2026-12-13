@@ -180,7 +180,6 @@ html, body { background: var(--bg) !important; background-image: none !important
    PC (desde 1200 px): barra lateral izquierda + contenido a lo ancho.
    Celular y tablet no cambian.
    ========================================================================== */
-@media (max-width: 1199px) { .tf-home-nav { display: none !important; } }
 
 @media (min-width: 1200px) {
   :root { --tf-side: 248px; }
