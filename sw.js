@@ -1,4 +1,4 @@
-const CACHE = "taxfly-ef8c184a7388";
+const CACHE = "taxfly-b5a53924ec2c";
 
 const TILES_CACHE = "taxfly-tiles-v1";
 

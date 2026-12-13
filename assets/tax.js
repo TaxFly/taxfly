@@ -1080,7 +1080,28 @@ function updateCountdown() {
     return;
   }
   const d = Math.floor(diff / 864e5), h = Math.floor(diff % 864e5 / 36e5), m = Math.floor(diff % 36e5 / 6e4), s = Math.floor(diff % 6e4 / 1e3);
-  document.getElementById("timer").innerText = `${d}${t.d} ${h}${t.h} ${m}${t.m} ${s}${t.s}`;
+  const timer = document.getElementById("timer");
+  const U = { es: [ "días", "horas", "min", "seg" ], en: [ "days", "hours", "min", "sec" ], pt: [ "dias", "horas", "min", "seg" ] }[lang] || [ "días", "horas", "min", "seg" ];
+  timer.classList.add("tf-cd");
+  timer.setAttribute("aria-label", `${d}${t.d} ${h}${t.h} ${m}${t.m} ${s}${t.s}`);
+  timer.innerHTML = [ d, h, m, s ].map((v, i) => `<span class="tf-cd-b" aria-hidden="true"><b>${i ? String(v).padStart(2, "0") : v}</b><small>${U[i]}</small></span>`).join("");
+  let when = document.getElementById("tf-cd-when");
+  if (!when) {
+    when = document.createElement("div");
+    when.id = "tf-cd-when";
+    when.className = "tf-cd-when";
+    timer.after(when);
+  }
+  if (when.dataset.k !== tripData.date + lang) {
+    when.dataset.k = tripData.date + lang;
+    const dt = new Date(tripData.date + "T00:00:00");
+    const loc = lang === "en" ? "en-US" : lang === "pt" ? "pt-BR" : "es-AR";
+    const lbl = lang === "en" ? "Departure" : lang === "pt" ? "Partida" : "Salida";
+    const fecha = dt.toLocaleDateString(loc, { weekday: "long", day: "numeric", month: "long" });
+    const sem = Math.floor(d / 7);
+    const extra = sem >= 1 ? (lang === "en" ? ` · about ${sem} week${sem > 1 ? "s" : ""}` : lang === "pt" ? ` · cerca de ${sem} semana${sem > 1 ? "s" : ""}` : ` · unas ${sem} semana${sem > 1 ? "s" : ""}`) : "";
+    when.innerHTML = `${lbl}: <b>${esc(fecha)}</b>${esc(extra)}`;
+  }
 }
 
 window.toggleMoreMenu = e => {
