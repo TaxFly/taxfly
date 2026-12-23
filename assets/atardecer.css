@@ -322,7 +322,7 @@ html, body { background: var(--bg) !important; background-image: none !important
 /* ---- Celular: más aire, menos apretado ---- */
 @media (max-width: 599px) {
   body { padding-left: 14px !important; padding-right: 14px !important; }
-  body > .wrap > :is(.card, .widget, .widget-budget, .budget-card, .greeting-banner, .next-event-card,
+  body > .wrap > :is(.card, .widget, .widget-budget, .greeting-banner, .next-event-card,
     .weather-card, .weather-widget, .countdown-box, .split-card, .med-card, .smart-tip, .tip-card,
     .calc-tabs, .widgets-grid, .doc-list, .page-heading, .storage-bar, .filter-row) {
     margin-bottom: 16px !important;
@@ -393,15 +393,6 @@ html, body { background: var(--bg) !important; background-image: none !important
   body > .wrap:has(> .calc-tabs) > :is(.app-footer, .api-note) { grid-row: auto; }
   body > .wrap:has(> .calc-tabs) > :is(.countdown-box, .weather-card, .split-card, .med-card, .smart-tip, .calc-tabs) { margin-bottom: 16px !important; }
 
-  /* Gastos: presupuesto fijo a la izquierda, registro y lista a la derecha */
-  body > .wrap:has(> .budget-card) {
-    display: grid !important; grid-template-columns: minmax(320px, 4fr) minmax(0, 8fr); column-gap: 20px; align-items: start;
-  }
-  body > .wrap:has(> .budget-card) > * { grid-column: 1 / -1; }
-  body > .wrap:has(> .budget-card) > .budget-card { grid-column: 1; position: sticky; top: 20px; }
-  body > .wrap:has(> .budget-card) > .card { grid-column: 2; grid-row: span 1; }
-  body > .wrap:has(> .budget-card) > .taxfly-trip-filter { grid-column: 1 / -1; }
-
   /* Documentos: tarjetas en dos columnas */
   #doc-list { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
   #doc-list > * { margin: 0 !important; }
@@ -460,3 +451,71 @@ html, body { background: var(--bg) !important; background-image: none !important
 @media (min-width: 2200px) { html { zoom: 1.2; } }
 @media (min-width: 2600px) { html { zoom: 1.35; } }
 @media (min-width: 3000px) { html { zoom: 1.5; } }
+
+/* ==========================================================================
+   Ronda 6: PC sin huecos ni solapes.
+   ========================================================================== */
+.tf-page-title { display: none; }
+
+@media (min-width: 1200px) {
+  .tf-page-title { display: block; margin: 0; font: 800 26px/1.1 'DM Sans', sans-serif; letter-spacing: -.02em; color: var(--text); white-space: nowrap; }
+
+  /* La guía deja de flotar sobre el contenido: va al pie de la barra, junto al perfil */
+  html body:has(.taxfly-main-nav) .tfg-launch-pill {
+    left: calc(var(--tf-side) - 64px) !important; right: auto !important; bottom: 16px !important;
+    width: 50px; height: 50px; padding: 0 !important; gap: 0; justify-content: center; box-sizing: border-box;
+    border-radius: 12px; border-color: var(--border); background: var(--surface-2); box-shadow: none; z-index: 330;
+  }
+  html body:has(.taxfly-main-nav) .tfg-launch-pill .tfg-pill-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  html body:has(.taxfly-main-nav) .tfg-launch-pill .tfg-pill-pet { width: 32px; height: 32px; background: none; }
+  body:has(.tfg-launch-pill) .taxfly-main-nav #btnSettings,
+  body:has(.tfg-launch-pill) .taxfly-main-nav #btnSettings.active { width: calc(var(--tf-side) - 86px) !important; }
+  .taxfly-main-nav #btnSettings { flex-direction: row !important; line-height: 1.2 !important; letter-spacing: 0 !important; text-transform: none !important; }
+}
+
+@media (max-width: 599px) { .gastos-side > .budget-card { margin-bottom: 16px !important; } }
+
+@media (min-width: 1400px) {
+  /* Gastos: columna fija (presupuesto + resumen) y registro a la derecha */
+  body > .wrap:has(> .gastos-side) {
+    display: grid !important; grid-template-columns: minmax(330px, 400px) minmax(0, 1fr); column-gap: 20px; align-items: start;
+  }
+  body > .wrap:has(> .gastos-side) > * { grid-column: 1 / -1; }
+  body > .wrap:has(> .gastos-side) > .gastos-side { grid-column: 1; }
+  body > .wrap:has(> .gastos-side) > .card { grid-column: 2; margin-bottom: 0 !important; }
+  .gastos-side > * { margin: 0 0 16px !important; }
+
+  /* Calculadora: estado y ciudad en la misma fila; total y acciones también */
+  .calc-place { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  #panel-individual.active { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; align-items: stretch; }
+  #panel-individual > .calc-split { grid-column: 1 / -1; }
+  #panel-individual > .indiv-actions-card { display: flex; align-items: center; }
+  #panel-individual > .indiv-actions-card > .cart-actions { width: 100%; }
+
+  /* Rutas: datos del viaje a la izquierda, paradas a la derecha */
+  #builder-card > .rt-col { width: calc(50% - 12px); float: left; }
+  #builder-card > .rt-col + .rt-col { margin-left: 24px; }
+  #builder-card::after { content: ""; display: block; clear: both; }
+}
+/* Fija solo si la columna entra entera en la pantalla */
+@media (min-width: 1400px) and (min-height: 760px) {
+  body > .wrap:has(> .gastos-side) > .gastos-side { position: sticky; top: 20px; }
+}
+
+@media (min-width: 1700px) {
+  /* Gastos: formulario y lista lado a lado */
+  .exp-body:not([hidden]) { display: grid; grid-template-columns: minmax(360px, 5fr) minmax(0, 7fr); column-gap: 20px; align-items: start; }
+  .exp-form { position: sticky; top: 20px; }
+  .exp-list #listaGastos > :last-child { margin-bottom: 0; }
+
+  /* Gastos > Resumen: indicadores en una fila */
+  #dash-content .stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  /* Gastos > Talles y Comparar */
+  #sz-tables-out { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; align-items: start; }
+  .comp-stores-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  /* Calculadora: viaje | datos | resultado */
+  body > .wrap:has(> .calc-tabs) { grid-template-columns: minmax(340px, 440px) minmax(0, 1fr) !important; }
+  .calc-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-items: start; }
+}

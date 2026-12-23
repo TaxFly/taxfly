@@ -52,7 +52,7 @@
   }
   function mountLaunch(){
     if(!launch.isConnected)document.body.appendChild(launch);
-    const label=launch.querySelector('.tfg-pill-label');if(label)label.textContent=t('guide');
+    const label=launch.querySelector('.tfg-pill-label');if(label)label.textContent=t("guide");launch.title=t("guide");
     if(Pet&&!launchPet){const host=launch.querySelector('.tfg-pill-pet');try{launchPet=Pet.create(host,{state:'idle',still:true});}catch(_){launchPet=null;}}
     placeLaunch();
   }

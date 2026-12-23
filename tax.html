@@ -451,7 +451,8 @@ if ("serviceWorker" in navigator) {
     </div>
 
     <div class="calc-panel active" id="panel-individual">
-    <div class="card">
+    <div class="card calc-split">
+        <div class="calc-in">
         <div class="input-group">
             <span class="slabel" data-i18n="label_price">Precio en Etiqueta (USD)</span>
             <input type="text" id="price" placeholder="0.00" oninput="calculate()" inputmode="decimal" enterkeyhint="done" data-num>
@@ -480,6 +481,7 @@ if ("serviceWorker" in navigator) {
             <button class="subcat-btn" id="medmode-eligible" onclick="setMedMode('eligible_otc')">✓ <span data-i18n="med_listed">Remedio de lista exenta (FL)</span></button>
         </div>
 
+        <div class="calc-place">
         <div class="input-group">
             <span class="slabel" data-i18n="label_state">Estado</span>
             <select id="state-select" onchange="loadCities(); saveManualCityChoice();"></select>
@@ -487,6 +489,7 @@ if ("serviceWorker" in navigator) {
         <div class="input-group">
             <span class="slabel" data-i18n="label_city">Ciudad / Condado</span>
             <select id="city-select" onchange="calculate(); saveManualCityChoice();"></select>
+        </div>
         </div>
         
         <div class="input-group">
@@ -505,6 +508,8 @@ if ("serviceWorker" in navigator) {
         </div>
         <button id="toggle-manual-tax" onclick="toggleManualTax()" style="background:none;border:none;color:var(--text-dim);font-size:.65rem;font-weight:700;cursor:pointer;padding:2px 0 10px;text-decoration:none;display:block;">✏️ <span data-i18n="btn_manual_tax">Ingresar tax manualmente</span></button>
 
+        </div>
+        <div class="calc-out">
         <div class="result-box">
             <div class="result-value" id="total-with-tax">USD 0.00</div>
             <div class="result-detail" id="tax-detail">Tax Aplicado: 0%</div>
@@ -536,6 +541,7 @@ if ("serviceWorker" in navigator) {
                 </div>
             </div>
         </div>
+        </div>
     </div>
 
     <div class="final-box">
@@ -552,7 +558,8 @@ if ("serviceWorker" in navigator) {
 
     
     <div class="calc-panel" id="panel-cart">
-    <div class="cart-card">
+    <div class="cart-card calc-split">
+        <div class="calc-in">
         <div class="tax-rule-note" id="cart-tax-rule-note" role="note"></div>
         <div style="font-size:.68rem;font-weight:600;color:var(--text-dim);margin-bottom:14px;line-height:1.4;" data-i18n="cart_hint">Sumá cada producto del súper y mirá el total con tax al final, sin salir de la app.</div>
 
@@ -580,6 +587,7 @@ if ("serviceWorker" in navigator) {
             </div>
         </div>
 
+        <div class="calc-place">
         <div class="input-group">
             <span class="slabel" data-i18n="label_state">Estado</span>
             <select id="cart-state-select" onchange="loadCartCities(); saveManualCityChoice('cart-state-select','cart-city-select');"></select>
@@ -587,6 +595,7 @@ if ("serviceWorker" in navigator) {
         <div class="input-group">
             <span class="slabel" data-i18n="label_city">Ciudad / Condado</span>
             <select id="cart-city-select" onchange="renderCart(); saveManualCityChoice('cart-state-select','cart-city-select');"></select>
+        </div>
         </div>
         
         <div class="input-group">
@@ -604,6 +613,8 @@ if ("serviceWorker" in navigator) {
         </div>
         <button id="cart-toggle-manual-tax" onclick="toggleCartManualTax()" style="background:none;border:none;color:var(--text-dim);font-size:.65rem;font-weight:700;cursor:pointer;padding:2px 0 14px;text-decoration:none;display:block;">✏️ <span data-i18n="btn_manual_tax">Ingresar tax manualmente</span></button>
 
+        </div>
+        <div class="calc-out">
         <div class="cart-add-row">
             <input type="text" id="cart-price-input" placeholder="0.00" inputmode="decimal" oninput="updateCartDiscountPreview()" onkeydown="if(event.key==='Enter'){event.preventDefault();addCartItem();}" enterkeyhint="done" data-num>
             <button class="cart-add-btn" onclick="addCartItem()" aria-label="Agregar">+</button>
@@ -632,6 +643,7 @@ if ("serviceWorker" in navigator) {
         <div class="cart-actions" id="cart-actions" style="display:none;">
             <button class="cart-btn cart-btn-clear" onclick="clearCart()">🗑️ <span data-i18n="cart_clear">Vaciar</span></button>
             <button class="cart-btn cart-btn-save" onclick="saveCartAsExpense()">💾 <span data-i18n="cart_save">Guardar en Gastos</span></button>
+        </div>
         </div>
     </div>
     </div>

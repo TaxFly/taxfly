@@ -595,6 +595,7 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
 <script src="assets/docs-tree.js"></script>
 
     <div class="taxfly-trip-filter" hidden aria-hidden="true"><label for="trip-filter-expenses">Viaje</label><select id="trip-filter-expenses" aria-label="Filtrar por viaje"></select><a href="index.html#viajes">Gestionar viajes</a></div>
+    <div class="gastos-side">
     <div class="budget-card" id="budget-card">
         <div class="bc-top">
             <div class="budget-label" id="bc-label">Presupuesto Restante</div>
@@ -634,6 +635,8 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
         <div id="notif-banner" style="display:none;margin-top:8px;">
             <button id="btn-activar-notif" onclick="activarNotificaciones()" style="width:100%;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.35);color:white;padding:8px 14px;border-radius:10px;font-size:.75rem;font-weight:800;cursor:pointer;font-family:inherit;letter-spacing:.3px;">🔔 Activar alertas de presupuesto</button>
         </div>
+    </div>
+
     </div>
 
     <div id="scanner-ui">
@@ -707,6 +710,7 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
                     <span data-i18n="label_expense_log">Registro de gastos</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
                 </button>
                 <div class="quote-body exp-body" id="exp-body">
+<div class="exp-form">
 <div class="scanner-warn" id="scanner-warning" data-i18n="scanner_beta_msg">⚠️ El escáner está en beta. Verificá siempre el monto detectado.</div>
             <div class="scan-btns">
                 <button class="btn btn-cyan btn-stack" onclick="startScanner()"><span class="btn-main">📷 <span id="scan-cam-lbl" data-i18n="btn_camera">ESCANEAR</span></span><small id="scan-cam-sub" data-i18n="btn_camera_sub">Escaneá el ticket y detecto el total</small></button>
@@ -730,8 +734,11 @@ if (_t) document.documentElement.setAttribute("data-theme", _t); else if (window
                 <button type="button" class="cat-add" id="cat-add-btn" onclick="openCatCreator()" aria-label="Nueva categoría">＋</button>
             </div>
             <button class="btn btn-primary" onclick="addGasto()">💾 <span data-i18n="btn_save_expense">GUARDAR GASTO</span></button>
+            </div>
+            <div class="exp-list">
             <p id="expense-load-status" role="status" style="color:var(--text-dim);font-size:.8rem;"></p>
             <div id="listaGastos" aria-busy="true"><div class="tf-skel" style="height:56px"></div><div class="tf-skel" style="height:56px"></div><div class="tf-skel" style="height:56px"></div></div>
+            </div>
                 </div>
             </div>
         </div>

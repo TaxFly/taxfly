@@ -553,6 +553,22 @@
     targets.forEach(el => new MutationObserver(paint).observe(el, { childList: true, characterData: true, subtree: true }));
   }
 
+  /* ================= PC: título de la página junto al buscador ================= */
+  function mountTitle() {
+    const host = $("body > .wrap > .app-header"); if (!host || $(".tf-page-title", host)) return;
+    const name = {
+      "compras.html": L("Gastos", "Expenses", "Gastos"),
+      "tax.html": L("Calculadora", "Calculator", "Calculadora"),
+      "rutas.html": L("Rutas", "Routes", "Rotas"),
+      "unidades.html": L("Ayuda y referencias", "Help & reference", "Ajuda e referências"),
+      "lugares.html": L("Lugares", "Places", "Lugares"),
+      "grupo.html": L("Grupo", "Group", "Grupo"),
+    }[PAGE];
+    if (!name) return;
+    const h = document.createElement("h1"); h.className = "tf-page-title"; h.textContent = name;
+    host.prepend(h);
+  }
+
   /* ================= Resumen para compartir ================= */
   function mountSummary() {
     const anchor = $("#budget-card"); if (!anchor || $("#tfp-summary")) return;
@@ -650,6 +666,7 @@
     }
     if (PAGE === "tickets.html") ticketsPins();
     if (PAGE === "tax.html") calcArs();
+    mountTitle();
     if (PAGE === "compras.html") mountSummary();
     tickReminders(); setInterval(tickReminders, 30000);
   }
