@@ -14,5 +14,16 @@
     if(!date(value.startDate)||!date(value.endDate)||value.startDate&&value.endDate&&value.endDate<value.startDate)return {error:'datesError'};
     return {fields:{name,destinations:[{city,state}],startDate:value.startDate||'',endDate:value.endDate||''}};
   }
-  const api={VERSION,SECTIONS,key,clean,tripFields};root.TaxflyGuideCore=api;if(typeof module!=='undefined')module.exports=api;
+  // "Usuario nuevo" se decide por la cuenta (fecha de alta), nunca por el dispositivo.
+  const NEW_ACCOUNT_DAYS=7;
+  function isNewAccount(creationTime,now=Date.now()){
+    const created=typeof creationTime==='number'?creationTime:Date.parse(creationTime||'');
+    return Number.isFinite(created)&&now-created<NEW_ACCOUNT_DAYS*864e5;
+  }
+  // Une el avance de este dispositivo con el guardado en la cuenta: lo ya visto queda visto.
+  function mergeProgress(local,remote){
+    const a=clean(local),b=clean(remote);
+    return clean({welcome:a.welcome||b.welcome,done:[...a.done,...b.done],offers:[...a.offers,...b.offers],resume:a.resume});
+  }
+  const api={VERSION,SECTIONS,NEW_ACCOUNT_DAYS,key,clean,tripFields,isNewAccount,mergeProgress};root.TaxflyGuideCore=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

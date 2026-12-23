@@ -396,11 +396,6 @@ html, body { background: var(--bg) !important; background-image: none !important
   /* Documentos: tarjetas en dos columnas */
   #doc-list { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
   #doc-list > * { margin: 0 !important; }
-
-  /* Ayuda y referencias: conversores en dos columnas */
-  body > .wrap > .card:has(> .conv-group) { columns: 2; column-gap: 16px; }
-  body > .wrap > .card:has(> .conv-group) > .slabel { column-span: all; }
-  body > .wrap > .card:has(> .conv-group) > .conv-group { break-inside: avoid; }
 }
 
 /* ==========================================================================
@@ -441,7 +436,6 @@ html, body { background: var(--bg) !important; background-image: none !important
   body > .wrap:has(> .greeting-banner) > .widgets-grid { grid-column: 1 / 3; }
   body > .wrap:has(> .greeting-banner) > .tip-card { grid-column: 3 / 5; }
   #doc-list { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
-  body > .wrap > .card:has(> .conv-group) { columns: 3; }
 }
 
 /* ==========================================================================
@@ -491,11 +485,6 @@ html, body { background: var(--bg) !important; background-image: none !important
   #panel-individual > .calc-split { grid-column: 1 / -1; }
   #panel-individual > .indiv-actions-card { display: flex; align-items: center; }
   #panel-individual > .indiv-actions-card > .cart-actions { width: 100%; }
-
-  /* Rutas: datos del viaje a la izquierda, paradas a la derecha */
-  #builder-card > .rt-col { width: calc(50% - 12px); float: left; }
-  #builder-card > .rt-col + .rt-col { margin-left: 24px; }
-  #builder-card::after { content: ""; display: block; clear: both; }
 }
 /* Fija solo si la columna entra entera en la pantalla */
 @media (min-width: 1400px) and (min-height: 760px) {
@@ -518,4 +507,102 @@ html, body { background: var(--bg) !important; background-image: none !important
   /* Calculadora: viaje | datos | resultado */
   body > .wrap:has(> .calc-tabs) { grid-template-columns: minmax(340px, 440px) minmax(0, 1fr) !important; }
   .calc-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-items: start; }
+}
+
+/* ==========================================================================
+   Ronda 7: Ayuda y referencias, Rutas y Grupo.
+   ========================================================================== */
+/* Equivalencias rápidas (en todos los tamaños) */
+.conv-quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+.conv-quick button {
+  display: flex; flex-direction: column; align-items: center; gap: 1px; min-height: 44px; padding: 6px 4px; justify-content: center;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text-sub); font: 600 12px 'DM Sans', sans-serif; cursor: pointer;
+}
+.conv-quick button b { color: var(--text); font-weight: 700; }
+.conv-quick button:hover, .conv-quick button:focus-visible { border-color: var(--tf-orange); }
+
+/* Pasos numerados: solo en PC */
+.tfp-steps, #tfp-group-info { display: none; }
+
+@media (min-width: 1200px) {
+  /* Barra lateral: pasar el mouse ya no se ve igual que la sección activa */
+  .taxfly-main-nav.nav-bar > .btn-nav:not(.active):hover { background: var(--surface-2) !important; color: var(--text) !important; }
+  .taxfly-main-nav.nav-bar > .btn-nav:not(.active):hover .ni { color: inherit; }
+
+  .tfp-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 0 0 20px; padding: 0; }
+  .tfp-steps li { display: flex; gap: 12px; align-items: flex-start; }
+  .tfp-steps i { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--tf-orange-dim); color: var(--tf-orange); font: 800 13px 'DM Sans', sans-serif; }
+  .tfp-steps b { display: block; font-size: 14px; color: var(--text); }
+  .tfp-steps span { display: block; font-size: 13px; line-height: 1.4; color: var(--text-sub); }
+
+  /* ---- Ayuda y referencias: todo abierto, sin desplegar ---- */
+  body > .wrap > .card:has(> .conv-group) {
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px;
+    background: none; border: 0; box-shadow: none; padding: 0;
+  }
+  body > .wrap > .card:has(> .conv-group) > .slabel { display: none; }
+  .conv-group { grid-column: span 2; margin: 0; display: flex; flex-direction: column; background: var(--surface); border-radius: 18px; }
+  .conv-group.open:not(:focus-within) { border-color: var(--border); }
+  .conv-group .group-header { cursor: default; pointer-events: none; padding: 16px 18px 12px; }
+  .conv-group .group-arrow { display: none; }
+  .conv-group .group-title, .conv-group.open .group-title { font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--text); }
+  .conv-group .conv-body, .conv-group.open .conv-body { display: block; padding: 0 18px 18px; }
+  .conv-group:not(#grp-farma, #grp-frases) .conv-body { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; flex: 1; align-content: start; }
+  :is(#grp-liquid, #grp-length) .input-row:nth-child(5) { grid-column: 1 / -1; }
+  .conv-group .conv-divider { display: none; }
+  .conv-group .input-row { margin: 0; }
+  .conv-group .conv-quick, .conv-group .group-tip { grid-column: 1 / -1; margin: 0; }
+  #grp-farma, #grp-frases { grid-column: span 3; }
+  #grp-farma .conv-body, #grp-frases .conv-body { max-height: 620px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+
+  /* ---- Rutas ---- */
+  .rt-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; }
+  #builder-card { padding: 24px !important; }
+  #builder-card .section-title { margin-bottom: 18px; }
+  .rt-col { display: flex; flex-direction: column; min-width: 0; }
+  .rt-col > .autocomplete-wrap { margin-bottom: 16px; }
+  .rt-plan { padding: 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-2); margin-bottom: 16px; }
+  .rt-plan #planning-status { margin: 10px 0 0; }
+  .rt-plan #planning-status:empty { display: none; }
+  .rt-when { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin-top: 6px; }
+  .rt-when .input-group { margin: 0; }
+  .rt-when .days-row { margin: 0; padding: 5px 8px; border: 1px solid var(--border); border-radius: 12px; background: var(--input-bg); }
+  .rt-when .days-row > div { flex-direction: row !important; justify-content: center; align-items: baseline !important; gap: 6px; }
+  .rt-when .days-count { font-size: 1.15rem; }
+  .rt-col + .rt-col { padding-left: 24px; border-left: 1px solid var(--border); }
+  .rt-col .stops-list:not(:empty) { max-height: 420px; overflow-y: auto; scrollbar-width: thin; }
+  .rt-col .empty-stops { flex: 1; min-height: 130px; align-items: center; justify-content: center; gap: 6px; margin: 4px 0 16px; border: 1.5px dashed var(--border); border-radius: 14px; }
+  .rt-col .empty-stops[style*="block"], .rt-col .empty-stops:not([style]) { display: flex !important; }
+  .rt-col .btn-generate { margin-top: auto; }
+
+  /* ---- Grupo: entrar a la izquierda, cómo funciona a la derecha ---- */
+  #s-lobby:not(.hidden) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 20px; align-items: start; grid-template-rows: auto auto auto 1fr; }
+  #s-lobby > * { grid-column: 1; margin: 0 0 16px !important; }
+  #s-lobby > .lobby-grid { grid-row: 3; grid-template-columns: 1fr; gap: 16px; }
+  #s-lobby > .demo-chip { grid-row: 4; }
+  #s-lobby > #tfp-group-info { display: block; grid-column: 2; grid-row: 1 / 5; padding: 24px !important; }
+  #s-lobby > :is(#mis-grupos-wrap) { grid-row: 1; }
+  #s-lobby > #mis-solicitudes-wrap { grid-row: 2; }
+  #tfp-group-info > .slabel { margin-bottom: 14px; }
+  #tfp-group-info .tfp-steps { grid-template-columns: 1fr; gap: 18px; margin-bottom: 24px; }
+  .tfp-example { padding: 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-2); }
+  .tfp-example-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .tfp-example ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; align-content: start; }
+  .tfp-example li { display: flex; align-items: baseline; gap: 8px; font-size: 14px; color: var(--text); }
+  .tfp-example li span { color: var(--text-sub); font-size: 13px; }
+  .tfp-example li em { margin-left: auto; font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .tfp-example .res { padding-left: 16px; border-left: 1px solid var(--border); }
+  .tfp-example .res em { color: var(--success); }
+  .tfp-example p { margin: 12px 0 0; font-size: 13px; color: var(--text-sub); }
+
+  /* Dentro del grupo: cargar a la izquierda, historial a la derecha */
+  #tab-gastos.active { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; align-items: start; }
+  #tab-gastos.active > * { margin: 0; }
+  #tab-balances.active { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px; align-items: start; }
+  #tab-balances.active > * { margin: 0; }
+  #tab-balances.active > :only-child { grid-column: 1 / -1; }
+}
+@media (min-width: 1700px) {
+  :is(#grp-liquid, #grp-length) .conv-body { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  :is(#grp-liquid, #grp-length) .input-row:nth-child(5) { grid-column: auto; }
 }

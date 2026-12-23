@@ -1397,8 +1397,8 @@ function restoreRouteDraft(){
     document.getElementById("days-count").textContent=days;
   }
   if(!routeDraftDirty.has("method")){
-    if(["links","csv","manual"].includes(draft?.method))setMethod(draft.method);
-    else if(switching)setMethod("manual");
+    if(["link","csv","text"].includes(draft?.method))setMethod(draft.method);
+    else if(switching)setMethod("link");
   }
   const back=document.getElementById("return-hotel");if(back&&!routeDraftDirty.has("return-hotel"))back.checked=!!draft?.returnToHotel;
   if(Array.isArray(draft?.stops)&&!routeDraftDirty.has("stops"))stops=draft.stops.filter(stop=>stop&&typeof stop.name==="string").map(stop=>({name:stop.name,desc:String(stop.desc||""),url:String(stop.url||""),...(stop.i18n?{i18n:stop.i18n}:{})}));
@@ -1406,6 +1406,8 @@ function restoreRouteDraft(){
 }
 function watchRouteDraft(){
   const builder=document.getElementById("builder-card");if(!builder)return;
+  // En PC hay lugar de sobra: la carga por links queda abierta de entrada.
+  if(!activeMethod&&window.matchMedia?.("(min-width: 1200px)").matches){setMethod("link");routeDraftDirty.delete("method");}
   builder.addEventListener("input",event=>{if(event.target.id)routeDraftDirty.add(event.target.id);saveRouteDraft();});
   builder.addEventListener("change",saveRouteDraft);
   builder.addEventListener("click",()=>setTimeout(saveRouteDraft,0));

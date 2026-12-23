@@ -14,12 +14,49 @@
   function trips(){const c=context();return c?window.TripContext?.readTrips(c.uid,c.profile)||[]:[];}
   function ready(){const c=context();if(!c||!window.TripContext)return false;const s=window.TripContext.status(c.uid,c.profile);return s.phase==='ready'||s.hasData;}
   function canEdit(){return window.taxflyProfileCan?.('edit')!==false;}
-  function persist(){if(!scope)return;const value=JSON.stringify(state);memory.set(scope,value);try{localStorage.setItem(scope,value);}catch(_){}}
+  function persist(){if(!scope)return;const value=JSON.stringify(state);memory.set(scope,value);try{localStorage.setItem(scope,value);}catch(_){}saveAccount();}
+  // La bienvenida y las sugerencias automáticas son solo para cuentas recién creadas.
+  // La cuenta manda, no el navegador: una cuenta existente nunca las ve en un dispositivo nuevo,
+  // y lo que una cuenta nueva ya vio se recuerda en usuarios/{uid}.guia para todos sus dispositivos.
+  // Si no se puede confirmar que la cuenta es nueva (sin conexión, error), no aparece nada solo.
+  const SDK='https://www.gstatic.com/firebasejs/12.12.1/';
+  const account={uid:'',phase:'idle',tries:0};let accountTimer=null;
+  const knownKey=uid=>'taxfly-guide-known::'+uid;
+  function isNewUser(){const c=context();return !!c&&account.uid===c.uid&&account.phase==='new';}
+  async function accountDoc(){
+    const [app,fs]=await Promise.all([import(SDK+'firebase-app.js'),import(SDK+'firebase-firestore.js')]);
+    return {fs,ref:fs.doc(fs.getFirestore(app.getApp()),'usuarios',account.uid)};
+  }
+  async function resolveAccount(){
+    const c=context();if(!c)return;
+    if(account.uid!==c.uid)Object.assign(account,{uid:c.uid,phase:'idle',tries:0});
+    if(account.phase!=='idle'||account.tries>=3)return;
+    try{if(localStorage.getItem(knownKey(c.uid))){account.phase='known';return;}}catch(_){}
+    // Recién cuando la página ya usó Firestore, para no inicializarlo antes que ella.
+    if(window.TripContext?.status(c.uid,c.profile).phase!=='ready')return;
+    account.phase='checking';account.tries++;const uid=c.uid;
+    try{
+      const [app,au]=await Promise.all([import(SDK+'firebase-app.js'),import(SDK+'firebase-auth.js')]);
+      const user=au.getAuth(app.getApp()).currentUser;if(!user||user.uid!==uid)throw new Error('auth');
+      if(!C.isNewAccount(user.metadata?.creationTime)){
+        account.phase='known';try{localStorage.setItem(knownKey(uid),'1');}catch(_){}
+        return;
+      }
+      const {fs,ref}=await accountDoc(),snap=await fs.getDoc(ref);if(account.uid!==uid)return;
+      const remote=snap.exists()?snap.data().guia:null;
+      state=C.mergeProgress(state,remote);account.phase='new';
+      renderHome();scheduleAuto();
+    }catch(_){if(account.uid===uid)account.phase='idle';}
+  }
+  function saveAccount(){
+    if(!isNewUser())return;clearTimeout(accountTimer);const {welcome,done,offers}=state,uid=account.uid;
+    accountTimer=setTimeout(async()=>{try{if(account.uid!==uid)return;const {fs,ref}=await accountDoc();await fs.setDoc(ref,{guia:{welcome,done,offers}},{merge:true});}catch(_){}},400);
+  }
   function syncScope(){
     const c=context(),next=c?C.key(c.uid,c.profile):'';if(next===scope)return;
     busy=false;root.removeAttribute('aria-busy');close(false);scope=next;draft={};let value=memory.get(scope);try{value=localStorage.getItem(scope)||value;}catch(_){}
     try{state=C.clean(JSON.parse(value||'null'));}catch(_){state=C.clean();}
-    renderHome();
+    renderHome();resolveAccount();
   }
   const root=document.createElement('dialog');root.className='tfg-root';root.id='taxfly-guide';root.setAttribute('data-notr','');root.setAttribute('aria-labelledby','tfg-title');root.setAttribute('aria-describedby','tfg-description');
   root.innerHTML='<div class="tfg-shade"></div><div class="tfg-spot" hidden></div><section class="tfg-card"></section>';document.body.appendChild(root);
@@ -346,20 +383,20 @@
     if(!initialized)return;
     if(!home()){
       const id=pageSection();let banner=$('#tfg-section-help');
-      if(!ready()||state.done.includes(id)||state.offers.includes(id)){banner?.remove();return;}
+      if(!ready()||!isNewUser()||state.done.includes(id)||state.offers.includes(id)){banner?.remove();return;}
       if(!banner){banner=document.createElement('aside');banner.id='tfg-section-help';banner.className='tfg-home tfg-section-help';banner.setAttribute('data-notr','');const header=$('header');if(!header)return;header.after(banner);}
       banner.innerHTML=`<strong>${esc(t('sectionHelp'))}</strong><div class="tfg-home-actions">${item(id,txt(D.tours[id].name))}<button type="button" class="tfg-dismiss">${esc(t('later'))}</button></div>`;
       banner.onclick=e=>{if(e.target.closest('[data-tour]'))navigate(id);else if(e.target.closest('.tfg-dismiss')){state.offers=[...new Set([...state.offers,id])];persist();banner.remove();}};
       return;
     }
-    let box=$('#tfg-first-steps');if(!ready()||!trips().length){box?.remove();return;}
+    let box=$('#tfg-first-steps');if(!ready()||!isNewUser()||!trips().length){box?.remove();return;}
     if(state.offers.includes('home')||['budget','planning','documents'].every(id=>state.done.includes(id))){box?.remove();return;}
     if(!box){box=document.createElement('section');box.id='tfg-first-steps';box.className='tfg-home';box.setAttribute('data-notr','');const anchor=$('#homePlanHeading')||$('#sectionList');if(!anchor)return;anchor.before(box);}
     box.innerHTML=`<div class="tfg-home-head"><strong>${esc(t('nextSteps'))}</strong><button type="button" class="tfg-close" data-dismiss-home aria-label="${esc(t('later'))}">${icon('x',16)}</button></div><p>${esc(t('nextText'))}</p><div class="tfg-home-actions">${item('budget',t('budgetAction'),state.done.includes('budget')?t('done'):'')}${item('planning',t('planAction'),state.done.includes('planning')?t('done'):'')}${item('documents',txt(D.tours.documents.name),state.done.includes('documents')?t('done'):'')}</div>`;
     box.onclick=e=>{if(e.target.closest('[data-dismiss-home]')){state.offers=[...new Set([...state.offers,'home'])];persist();box.remove();return;}const id=e.target.closest('[data-tour]')?.dataset.tour;if(id)navigate(id);};
   }
   function offerFirstTrip(){
-    syncScope();if(!home()||!ready()||state.welcome||root.open||$('dialog[open]:not(#taxfly-guide)'))return false;
+    syncScope();if(!home()||!ready()||!isNewUser()||state.welcome||root.open||$('dialog[open]:not(#taxfly-guide)'))return false;
     welcome();return true;
   }
   function refresh(){syncScope();
@@ -396,7 +433,7 @@
   document.addEventListener('click',e=>{if(e.target.closest('.lang-opt,[data-lang]'))setTimeout(refresh,0);});
   document.addEventListener('click',e=>{if(e.target.closest('.tab,.plan-section-menu button,.plan-food-switch button'))setTimeout(renderHome,0);});
   window.addEventListener('storage',e=>{if(e.key==='appLang')refresh();if(e.key==='perfilActivoId'||e.key==='taxusa_offline_uid')syncScope();});
-  for(const name of ['taxfly:tripchange','taxfly:tripstatus'])window.addEventListener(name,()=>{syncScope();renderHome();scheduleAuto();});
+  for(const name of ['taxfly:tripchange','taxfly:tripstatus'])window.addEventListener(name,()=>{syncScope();resolveAccount();renderHome();scheduleAuto();});
   function scheduleAuto(){clearTimeout(autoTimer);autoTimer=setTimeout(()=>{
     if(!ready()||root.open||$('dialog[open]'))return;
     const params=new URLSearchParams(location.search),id=params.get('guide');
@@ -405,5 +442,5 @@
   },650);}
   window.TaxflyGuide={open:openCurrent,hub:openHub,offerFirstTrip,start:id=>navigate(id),refresh};
   initialized=true;refresh();scheduleAuto();
-  let tries=0;const boot=setInterval(()=>{syncScope();renderHome();scheduleAuto();placeLaunch();if(ready()||++tries>=40)clearInterval(boot);},1000);
+  let tries=0;const boot=setInterval(()=>{syncScope();resolveAccount();renderHome();scheduleAuto();placeLaunch();if(ready()&&!['idle','checking'].includes(account.phase)||++tries>=40)clearInterval(boot);},1000);
 })();

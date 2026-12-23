@@ -301,6 +301,7 @@ if ("serviceWorker" in navigator) {
     </div>
 
     
+    <div class="rt-grid">
     <div class="rt-col">
     <span class="slabel" data-i18n="label_hotel">📍 Punto de partida (hotel / alojamiento)</span>
     <div class="autocomplete-wrap">
@@ -310,7 +311,7 @@ if ("serviceWorker" in navigator) {
     </div>
 
     
-    <div class="input-group">
+    <div class="input-group rt-plan">
       <span class="slabel" data-i18n="planning_title">Usar datos de Planificación</span>
       <div class="days-row route-planning-actions" style="flex-wrap:wrap">
         <button type="button" class="method-btn route-planning-action" id="planning-hotel" onclick="usePlanningHotel()" disabled data-i18n="planning_hotel">Usar alojamiento guardado</button>
@@ -324,6 +325,8 @@ if ("serviceWorker" in navigator) {
     </div>
 
     <label class="route-return-option"><input id="return-hotel" type="checkbox"><span data-i18n="route_return">Ofrecer regreso al alojamiento al terminar cada día</span></label>
+    <div class="rt-when">
+    <div>
     <span class="slabel" data-i18n="label_days">📅 Cantidad de días</span>
     <div class="days-row">
       <button class="days-btn" onclick="changeDays(-1)">−</button>
@@ -335,9 +338,11 @@ if ("serviceWorker" in navigator) {
     </div>
 
     
+    </div>
     <div class="input-group">
       <span class="slabel" data-i18n="label_start_date">🗓️ Fecha de inicio (opcional)</span>
       <input type="date" id="start-date">
+    </div>
     </div>
 
     
@@ -403,9 +408,10 @@ if ("serviceWorker" in navigator) {
       <button onclick="clearStops()" style="flex:1;padding:10px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--surface-2);color:var(--text-sub);font-family:inherit;font-weight:700;font-size:.8rem;cursor:pointer;" data-i18n="btn_clear_all">🗑️ Limpiar todo</button>
     </div>
 
-    <button class="btn-generate" id="btn-gen" onclick="generateRoute()" disabled style="background:linear-gradient(135deg,#7c3aed,#2563eb);box-shadow:0 4px 14px rgba(124,58,237,.35);">
+    <button class="btn-generate" id="btn-gen" onclick="generateRoute()" disabled>
       <span data-i18n="btn_generate_ai">✨ Generar Ruta con IA</span>
     </button>
+    </div>
     </div>
   </div>
 

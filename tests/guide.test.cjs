@@ -107,3 +107,13 @@ test('first login forces profile creation, later logins go to the last profile o
  assert.match(index,/perfilActivoUid"\)!==u\.uid\)\{window\.location\.replace\("profiles\.html\?auto=1"\)/);
  assert.match(index,/window\.doLogout = \(\) => signOut\(auth\)\.then\(\(\) => \{[^}]*perfilActivoId/);
 });
+
+test('automatic help depends on the account age, not on the device',()=>{
+ const now=Date.parse('2026-12-23T12:00:00Z'),day=864e5;
+ assert.equal(G.isNewAccount('Tue, 22 Dec 2026 12:00:00 GMT',now),true);
+ assert.equal(G.isNewAccount(now-(G.NEW_ACCOUNT_DAYS+1)*day,now),false);
+ for(const unknown of [undefined,null,'','x'])assert.equal(G.isNewAccount(unknown,now),false);
+ assert.deepEqual(G.mergeProgress({done:['tax']},{welcome:true,offers:['home']}),{welcome:true,done:['tax'],offers:['home'],resume:null});
+ const guide=read('assets/guide.js');
+ for(const place of [/function offerFirstTrip\(\)\{\s+[^\n]*!isNewUser\(\)/,/tfg-first-steps'\);if\([^)]*\)\|\|!isNewUser\(\)/,/if\(!ready\(\)\|\|!isNewUser\(\)\|\|state\.done/])assert.match(guide,place);
+});

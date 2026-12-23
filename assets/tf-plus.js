@@ -555,7 +555,8 @@
 
   /* ================= PC: título de la página junto al buscador ================= */
   function mountTitle() {
-    const host = $("body > .wrap > .app-header"); if (!host || $(".tf-page-title", host)) return;
+    const host = $("body > .wrap > .app-header"); if (!host) return;
+    $(".tf-page-title", host)?.remove();
     const name = {
       "compras.html": L("Gastos", "Expenses", "Gastos"),
       "tax.html": L("Calculadora", "Calculator", "Calculadora"),
@@ -567,6 +568,70 @@
     if (!name) return;
     const h = document.createElement("h1"); h.className = "tf-page-title"; h.textContent = name;
     host.prepend(h);
+  }
+
+  /* ================= Ayuda y referencias: equivalencias listas para tocar ================= */
+  const QUICK = {
+    "grp-temp": ["f", "°F", "°C", v => (v - 32) * 5 / 9, 0, [32, 50, 68, 77, 86, 95]],
+    "grp-speed": ["mph", "mph", "km/h", v => v * 1.60934, 0, [25, 35, 45, 55, 65, 70]],
+    "grp-weight": ["lb", "lb", "kg", v => v * .453592, 1, [1, 5, 10, 20, 40, 50]],
+    "grp-oz": ["oz", "oz", "g", v => v * 28.3495, 0, [1, 4, 6, 8, 12, 16]],
+    "grp-liquid": ["floz", "fl oz", "ml", v => v * 29.5735, 0, [8, 12, 16.9, 20, 32, 64]],
+    "grp-length": ["ft", "ft", "cm", v => v * 30.48, 0, [1, 3, 5, 5.5, 6, 6.5]],
+  };
+  function mountUnits() {
+    for (const [id, [input, from, to, fn, dec, values]] of Object.entries(QUICK)) {
+      const tip = $(`#${id} .group-tip`); if (!tip || $(`#${id} .conv-quick`)) continue;
+      const box = document.createElement("div"); box.className = "conv-quick";
+      box.innerHTML = values.map(v => `<button type="button" data-v="${v}"><b>${v} ${from}</b><span>${fn(v).toFixed(dec)} ${to}</span></button>`).join("");
+      box.addEventListener("click", e => {
+        const b = e.target.closest("button"), field = document.getElementById(input); if (!b || !field) return;
+        field.value = b.dataset.v; window.conv?.(input);
+      });
+      tip.before(box);
+    }
+  }
+
+  /* ================= Grupo (PC): cómo funciona, con un ejemplo ================= */
+  function mountGroupInfo() {
+    const lobby = $("#s-lobby"); if (!lobby) return;
+    $("#tfp-group-info")?.remove();
+    const step = (n, t, d) => `<li><i>${n}</i><div><b>${t}</b><span>${d}</span></div></li>`;
+    const pay = (who, what, usd) => `<li><b>${who}</b><span>${what}</span><em>USD ${usd}</em></li>`;
+    const el = document.createElement("section"); el.id = "tfp-group-info"; el.className = "card";
+    el.innerHTML = `<span class="slabel">${L("Cómo funciona", "How it works", "Como funciona")}</span>
+      <ol class="tfp-steps">
+        ${step(1, L("Creá el grupo", "Create the group", "Crie o grupo"), L("Te da un código de 6 caracteres.", "You get a 6-character code.", "Você recebe um código de 6 caracteres."))}
+        ${step(2, L("Pasá el código", "Share the code", "Compartilhe o código"), L("Cada uno entra con su cuenta y vos aprobás quién se suma.", "Everyone joins with their own account and you approve them.", "Cada um entra com a própria conta e você aprova."))}
+        ${step(3, L("Carguen los gastos", "Add expenses", "Adicionem os gastos"), L("Con quién pagó alcanza: la app divide y dice quién le debe a quién.", "Just say who paid: the app splits it and shows who owes whom.", "Basta dizer quem pagou: o app divide e mostra quem deve a quem."))}
+      </ol>
+      <div class="tfp-example">
+        <span class="slabel">${L("Ejemplo", "Example", "Exemplo")}</span>
+        <div class="tfp-example-cols">
+          <ul>${pay("Ana", L("Cena", "Dinner", "Jantar"), 90)}${pay("Beto", L("Combustible", "Gas", "Combustível"), 60)}${pay("Caro", L("Todavía nada", "Nothing yet", "Nada ainda"), 0)}</ul>
+          <ul class="res">${pay("Caro → Ana", L("le paga", "pays", "paga"), 40)}${pay("Caro → Beto", L("le paga", "pays", "paga"), 10)}</ul>
+        </div>
+        <p>${L("Total USD 150: a cada uno le tocan 50.", "USD 150 total: 50 each.", "Total USD 150: 50 para cada um.")}</p>
+      </div>`;
+    lobby.append(el);
+  }
+
+  /* ================= Rutas (PC): los tres pasos ================= */
+  function mountRouteSteps() {
+    const grid = $("#builder-card .rt-grid"); if (!grid) return;
+    $("#tfp-route-steps")?.remove();
+    const step = (n, t, d) => `<li><i>${n}</i><div><b>${t}</b><span>${d}</span></div></li>`;
+    const ol = document.createElement("ol"); ol.id = "tfp-route-steps"; ol.className = "tfp-steps";
+    ol.innerHTML = step(1, L("Punto de partida", "Starting point", "Ponto de partida"), L("Tu alojamiento y los días.", "Your stay and the days.", "Sua hospedagem e os dias."))
+      + step(2, L("Paradas", "Stops", "Paradas"), L("Pegá links, subí un CSV o traelas de Planificación.", "Paste links, upload a CSV or bring them from Planning.", "Cole links, envie um CSV ou traga do Planejamento."))
+      + step(3, L("Ruta con IA", "AI route", "Rota com IA"), L("Las ordena por día para que manejes menos.", "It orders them by day so you drive less.", "Organiza por dia para dirigir menos."));
+    grid.before(ol);
+  }
+  function mountDesktopExtras() {
+    mountTitle();
+    if (PAGE === "unidades.html") mountUnits();
+    if (PAGE === "grupo.html") mountGroupInfo();
+    if (PAGE === "rutas.html") mountRouteSteps();
   }
 
   /* ================= Resumen para compartir ================= */
@@ -666,7 +731,9 @@
     }
     if (PAGE === "tickets.html") ticketsPins();
     if (PAGE === "tax.html") calcArs();
-    mountTitle();
+    mountDesktopExtras();
+    let shown = lang();
+    document.addEventListener("click", e => { if (e.target.closest(".lang-opt,[data-lang]")) setTimeout(() => { if (lang() !== shown) { shown = lang(); mountDesktopExtras(); } }, 0); });
     if (PAGE === "compras.html") mountSummary();
     tickReminders(); setInterval(tickReminders, 30000);
   }

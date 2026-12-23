@@ -32,7 +32,9 @@ Hay 16 recorridos y 80 pasos en total: las diez guías por pestaña, el recorrid
 
 La bienvenida inicial sigue siendo opcional. El asistente de creación de viaje usa `TripContext.create`, con nombre, destino y fechas opcionales, y distingue guardado sincronizado de guardado local pendiente. No crea gastos ni reservas por ver una explicación.
 
-Las guías usan los tres idiomas: español, inglés y portugués. El progreso se guarda localmente por versión, cuenta y perfil; no se envía telemetría ni se sincroniza entre dispositivos. Ver una guía marca únicamente «Guía vista».
+Las guías usan los tres idiomas: español, inglés y portugués. El progreso se guarda localmente por versión, cuenta y perfil. No se envía telemetría.
+
+La bienvenida, «Primeros pasos» y «¿Primera vez en esta sección?» aparecen solas únicamente en cuentas creadas hace menos de 7 días (`user.metadata.creationTime`), sin importar el dispositivo. Lo que una cuenta nueva ya vio o descartó se guarda en `usuarios/{uid}.guia` y vale para todos sus dispositivos. Si no se puede confirmar que la cuenta es nueva, no aparece nada automáticamente; la guía siempre se puede abrir a mano. Ver una guía marca únicamente «Guía vista».
 
 Los recorridos que abren subpestañas restauran la vista inicial al cerrar cuando existe un adaptador de vista. No modifican campos para inventar datos de ejemplo. Si una sección no está disponible, muestran una explicación alternativa tras una espera limitada y permiten continuar o salir.
 
