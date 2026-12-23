@@ -105,17 +105,7 @@
 .tfp-day-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
 .tfp-day-foot small { font-size: 11.5px; color: var(--text-sub); font-weight: 700; }
 
-/* ---------- Botón y hoja de gasto rápido ---------- */
-.tfp-fab {
-  position: fixed; right: 20px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 350;
-  display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 20px 0 16px; border: 0; border-radius: 26px;
-  background: var(--tf-orange); color: var(--on-primary); font: 800 15px 'DM Sans', system-ui, sans-serif; cursor: pointer;
-  box-shadow: 0 10px 28px -8px rgba(0, 0, 0, .55);
-}
-.tfp-fab:hover { filter: brightness(1.06); }
-.tfp-fab:active { transform: scale(.97); }
-body:has(#ai-chat.open) .tfp-fab, html.tfp-lock .tfp-fab { opacity: 0; pointer-events: none; }
-
+/* ---------- Hoja de gasto rápido ---------- */
 .tfp-sheet { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: flex-end; justify-content: center; }
 .tfp-sheet[hidden] { display: none; }
 .tfp-sheet-bg { position: absolute; inset: 0; background: rgba(5, 8, 15, .6); opacity: 0; transition: opacity .2s; }
@@ -187,7 +177,6 @@ html.tfp-lock, html.tfp-lock body { overflow: hidden; }
 
 /* ---------- Ubicación en Inicio ---------- */
 @media (min-width: 1200px) {
-  .tfp-fab { display: none; }
   body > .wrap:has(> .greeting-banner) > :is(#tfp-today, #tfp-days, #tfp-docs) { grid-column: 1 / -1 !important; margin: 0 !important; }
   /* En PC el botón va en la barra lateral */
   .taxfly-main-nav.nav-bar { padding-bottom: 196px !important; }
@@ -206,28 +195,63 @@ html.tfp-lock, html.tfp-lock body { overflow: hidden; }
 /* ==========================================================================
    Celular: barra de navegación abajo, al alcance del pulgar
    ========================================================================== */
-@media (max-width: 599px) {
+.nav-add { display: none; }
+@media (min-width: 1200px) { .taxfly-main-nav .nav-compact { display: none !important; } }
+@media (max-width: 1199px) {
   .taxfly-main-nav.nav-bar {
     position: fixed !important; left: 8px !important; right: 8px !important; top: auto !important;
-    bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important; width: auto !important; margin: 0 !important;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important; width: auto !important; max-width: 560px !important; margin: 0 auto !important;
     z-index: 400 !important; border-radius: 20px !important; padding: 6px !important;
     background: color-mix(in srgb, var(--surface) 94%, transparent) !important;
     -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
     box-shadow: 0 10px 30px -6px rgba(0, 0, 0, .5) !important;
+    transition: transform .24s ease;
   }
-  .taxfly-main-nav .nav-dropdown { top: auto !important; bottom: calc(100% + 10px) !important; }
+  html.tf-nav-away:not(.tfg-lock) .taxfly-main-nav.nav-bar { transform: translateY(calc(100% + 24px + env(safe-area-inset-bottom, 0px))); }
+  .taxfly-main-nav .nav-wide { display: none !important; }
+  .taxfly-main-nav .nav-dropdown { top: auto !important; bottom: calc(100% + 10px) !important; max-height: min(560px, 72dvh); }
+  .taxfly-main-nav [data-nav-act] .dd-icon { overflow: hidden; }
+  .taxfly-main-nav [data-nav-act] .dd-icon[data-filled] svg { width: 26px; height: 26px; stroke: revert-layer; fill: revert-layer; }
+
+  /* El + es lo único con naranja pleno; la sección activa va en naranja suave, igual que "Más" */
+  .taxfly-main-nav .nav-add {
+    flex: 0 0 56px; height: 56px; margin: 0 6px; padding: 0; display: grid; place-items: center;
+    border: 0; border-radius: 18px; background: var(--tf-orange); color: var(--on-primary); cursor: pointer;
+  }
+  .taxfly-main-nav .nav-add svg { width: 28px !important; height: 28px !important; }
+  .taxfly-main-nav .nav-add:active { transform: scale(.95); }
+  .taxfly-main-nav.nav-bar > .btn-nav.active, .nav-bar.taxfly-main-nav .btn-nav.active { background: var(--tf-orange-dim) !important; color: var(--tf-orange) !important; }
+
+  /* En pantallas táctiles el :hover queda pegado después de tocar */
+  @media (hover: none) {
+    .taxfly-main-nav.nav-bar > .btn-nav-more:hover:not(.open):not(.is-current) { background: transparent !important; color: var(--text-sub) !important; }
+    .taxfly-main-nav.nav-bar > .btn-nav:not(.active):hover { background: transparent !important; color: var(--text-sub) !important; }
+  }
+  html, body { overflow-x: clip; }
+
+  /* Foto de perfil junto al buscador */
+  :is(.app-header, .hdr-row) > #btnSettings {
+    flex: none !important; order: 9; width: 40px !important; height: 40px !important; min-width: 40px !important; min-height: 40px !important;
+    margin: 0 !important; padding: 0 !important; border-radius: 50% !important; border: 1px solid var(--border) !important; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; color: var(--text-sub); cursor: pointer;
+    background-color: var(--surface-2) !important; background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important;
+  }
+  :is(.app-header, .hdr-row) > #btnSettings:hover { transform: none; }
+
+  /* Taxie y la guía se abren desde "Más" */
+  html body #ai-bubble, html body .tfg-launch-pill { display: none !important; }
+  html body #ai-chat { bottom: calc(100px + env(safe-area-inset-bottom, 0px)) !important; }
+
   body { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)) !important; }
-  .tfp-fab { right: 14px; bottom: calc(94px + env(safe-area-inset-bottom, 0px)); height: 54px; width: 54px; padding: 0; justify-content: center; border-radius: 18px; }
-  .tfp-fab span { display: none; }
-  body:has(#btnAdd) .tfp-fab { bottom: calc(158px + env(safe-area-inset-bottom, 0px)); }
-  .tfg-launch-pill { left: 14px !important; right: auto !important; bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
-  html body #ai-bubble { bottom: calc(156px + env(safe-area-inset-bottom, 0px)) !important; }
-  .tfg-launch-pill span.tfg-pill-label { display: none; }
-  .tfg-launch-pill { padding: 9px !important; gap: 0 !important; }
-  #ai-chat { bottom: calc(160px + env(safe-area-inset-bottom, 0px)) !important; }
-  #btnAdd { bottom: calc(94px + env(safe-area-inset-bottom, 0px)) !important; }
-  #day-bottom-nav { bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important; }
-  #tfp-toast { bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
+  #day-bottom-nav { bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important; transition: bottom .24s ease; }
+  html.tf-nav-away #day-bottom-nav { bottom: 0 !important; }
+  :is(#tfp-toast, #tf-toast, #toast, #offline-toast, #sync-ok-toast, .exp-toast, .export-toast, .reminder-toast, .toast) { bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
+
+  /* Mis cosas: "Agregar" deja de flotar y queda en la página, debajo del buscador */
+  #btnAdd:not([hidden]) {
+    position: static !important; width: 100%; justify-content: center; margin: 0 0 14px; padding: 12px 16px; border-radius: 14px;
+    border: 1px solid var(--tf-orange); background: var(--tf-orange-dim); color: var(--tf-orange); box-shadow: none; font-size: 14px;
+  }
 }
 
 /* ==========================================================================
@@ -252,6 +276,6 @@ html.tf-park .tfp-blocks li { font-size: 15.5px; }
 @media (min-width: 1200px) { .tfp-park-exit { left: calc(50% + 124px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .tfp-sheet-card, .tfp-sheet-bg, .tfp-bar i, #tfp-toast { transition: none !important; }
+  .taxfly-main-nav.nav-bar, #day-bottom-nav, .tfp-sheet-card, .tfp-sheet-bg, .tfp-bar i, #tfp-toast { transition: none !important; }
   .tfp-amount.err { animation: none; }
 }

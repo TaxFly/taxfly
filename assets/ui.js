@@ -310,6 +310,7 @@
   }
   const NAV_T = {
     es: {
+      add: "Cargar gasto", ask: "Preguntale a Taxie", ask_d: "Tu asistente de viaje", guide: "Guía de TaxUSA", guide_d: "Cómo usar esta pantalla",
       search: "Buscar en el viaje", search_d: "Reservas, documentos, paradas y más",
       home: "INICIO",
       taxes: "CALCULADORA",
@@ -333,6 +334,7 @@
       things_d: "Lista y equipaje del viaje"
     },
     en: {
+      add: "Add expense", ask: "Ask Taxie", ask_d: "Your travel assistant", guide: "TaxUSA guide", guide_d: "How to use this screen",
       search: "Search this trip", search_d: "Bookings, documents, stops and more",
       home: "HOME",
       taxes: "CALCULATOR",
@@ -356,6 +358,7 @@
       things_d: "Trip lists and luggage"
     },
     pt: {
+      add: "Adicionar gasto", ask: "Pergunte ao Taxie", ask_d: "Seu assistente de viagem", guide: "Guia do TaxUSA", guide_d: "Como usar esta tela",
       search: "Buscar nesta viagem", search_d: "Reservas, documentos, paradas e mais",
       home: "INÍCIO",
       taxes: "CALCULADORA",
@@ -388,6 +391,42 @@
   };
   const NAV_MAIN = [ [ "index.html", "home", "home" ], [ "tax.html", "calculator", "taxes" ], [ "compras.html", "bag", "shopping" ], [ "planificacion.html?section=parques", "calendar", "plan" ] ];
   const NAV_MORE = [ [ "tickets.html", "file", "tickets", "cyan" ], [ "mis-cosas.html", "briefcase", "things", "violet" ], [ "rutas.html", "map", "routes", "red" ], [ "unidades.html", "bulb", "units", "amber" ], [ "grupo.html", "users", "group", "indigo" ] ];
+  // Celular y tablet: Inicio · Gastos · + · Plan · Más, sin botones flotando sobre el contenido.
+  // Calculadora, Taxie y la guía van dentro de "Más"; la foto de perfil, arriba junto al buscador.
+  // PC: barra lateral completa (los .nav-compact se ocultan y la Calculadora tiene su lugar propio).
+  const isCompact = () => typeof matchMedia === "function" && matchMedia("(max-width: 1199px)").matches;
+  function placeSettings() {
+    const set = document.querySelector("#btnSettings"), nav = document.querySelector(".taxfly-main-nav");
+    const head = document.querySelector(".app-header, .hdr-row");
+    if (!set || !nav || !head) return;
+    const home = isCompact() ? head : nav;
+    if (set.parentElement !== home) home.appendChild(set);
+  }
+  function closeMore() {
+    document.querySelectorAll(".taxfly-main-nav .btn-nav-more").forEach(button => {
+      button.classList.remove("open");
+      button.setAttribute("aria-expanded", "false");
+      button.querySelector(".nav-dropdown")?.classList.remove("show");
+    });
+  }
+  // Los dibujos de Taxie y de la mascota se copian de sus botones (ids propios para no chocar).
+  function fillMoreIcons(menu) {
+    const taxie = document.querySelector("#ai-bubble svg"), pet = document.querySelector(".tfg-pill-pet svg");
+    const put = (act, node, tag) => {
+      const slot = menu.querySelector(`[data-nav-act="${act}"] .dd-icon`);
+      if (!slot || !node || slot.dataset.filled) return;
+      slot.innerHTML = node.outerHTML.replace(/(id="|url\(#|href="#)([\w-]+)/g, `$1${tag}-$2`);
+      slot.dataset.filled = "1";
+    };
+    put("taxie", taxie, "nx");
+    put("guide", pet, "ng");
+    menu.querySelector('[data-nav-act="taxie"]').hidden = !document.getElementById("ai-bubble");
+  }
+  function navAction(act) {
+    closeMore();
+    if (act === "taxie") document.getElementById("ai-bubble")?.click();
+    else if (act === "guide") window.TaxflyGuide?.open();
+  }
   function buildNav() {
     const nav = document.querySelector(".plan-app-nav") || document.querySelector(".nav-bar");
     if (!nav || (!nav.classList.contains("plan-app-nav") && !nav.querySelector(".btn-nav"))) return;
@@ -395,21 +434,27 @@
     const lang = curLang();
     if (nav.getAttribute("data-ui-nav") === lang) return;
     const T = NAV_T[lang];
-    const set = nav.querySelector("#btnSettings") || document.querySelector(".app-header #btnSettings");
+    const set = nav.querySelector("#btnSettings") || document.querySelector(".app-header #btnSettings, .hdr-row #btnSettings");
     const help = document.getElementById?.("taxfly-help-button");
     const helpInNav = help?.closest?.("nav") === nav;
-    const main = NAV_MAIN.map(([href, icon, key]) => `<a href="${href}" class="btn-nav"><span class="ni">${svg(icon, 27)}</span><span>${T[key]}</span></a>`).join("");
+    const add = `<button type="button" class="nav-compact nav-add" id="navAdd" aria-label="${T.add}">${svg("plus", 28)}</button>`;
+    const main = NAV_MAIN.map(([href, icon, key]) => (key === "plan" ? add : "") + `<a href="${href}" class="btn-nav${key === "taxes" ? " nav-wide" : ""}"><span class="ni">${svg(icon, 27)}</span><span>${T[key]}</span></a>`).join("");
+    const item = (attrs, icon, name, desc) => `<a ${attrs} class="dd-item nav-compact"><span class="dd-icon ui-slot">${svg(icon, 18)}</span><div><div class="dd-name">${name}</div><div class="dd-desc">${desc}</div></div></a>`;
+    const extra = item('href="tax.html"', "calculator", T.taxes, T.taxes_d) + item('href="#" role="button" data-nav-act="taxie"', "sparkles", T.ask, T.ask_d) + item('href="#" role="button" data-nav-act="guide"', "bulb", T.guide, T.guide_d);
     const more = NAV_MORE.map(([href, icon, key, tone]) => `<a href="${href}" class="dd-item"><span class="dd-icon ui-slot" data-tone="${tone}">${svg(icon, 18)}</span><div><div class="dd-name">${T[key]}</div><div class="dd-desc">${T[key + "_d"]}</div></div></a>`).join("");
-    nav.innerHTML = main + `<button class="btn-nav-more" id="btnMore" onclick="toggleMoreMenu(event)" aria-label="${T.more}">\n                <div class="more-dots"><div class="more-dot"></div><div class="more-dot"></div><div class="more-dot"></div></div>\n                <span class="more-lbl">${T.more}</span>\n                <div class="nav-dropdown" id="navDropdown"><div class="dd-arrow"></div>${more}</div>\n            </button>`;
+    nav.innerHTML = main + `<button class="btn-nav-more" id="btnMore" onclick="toggleMoreMenu(event)" aria-label="${T.more}">\n                <div class="more-dots"><div class="more-dot"></div><div class="more-dot"></div><div class="more-dot"></div></div>\n                <span class="more-lbl">${T.more}</span>\n                <div class="nav-dropdown" id="navDropdown"><div class="dd-arrow"></div>${extra}${more}</div>\n            </button>`;
     if (helpInNav) nav.appendChild(help);
     if (set) nav.appendChild(set);
     nav.querySelector("#btnMore").onclick = event => {
+      const act=event.target.closest("[data-nav-act]");
+      if(act){event.preventDefault();event.stopPropagation();navAction(act.dataset.navAct);return;}
       if(event.target.closest("a"))return;
       event.stopPropagation();
       const button=event.currentTarget, menu=button.querySelector(".nav-dropdown");
-      const open=menu.classList.toggle("show");button.classList.toggle("open",open);button.setAttribute("aria-expanded",String(open));
+      fillMoreIcons(menu);const open=menu.classList.toggle("show");button.classList.toggle("open",open);button.setAttribute("aria-expanded",String(open));
     };
     nav.querySelector("#btnMore").setAttribute("aria-expanded","false");
+    nav.querySelector("#navAdd").onclick = () => { closeMore(); window.taxflyQuickExpense?.(); };
     nav.setAttribute("data-ui-nav", lang);
   }
   const LEAD_RE = /^(\s*)(\p{Regional_Indicator}{2}|\p{Extended_Pictographic}[️‍\u{1F3FB}-\u{1F3FF}]*|[✓✕])(\s*)/u;
@@ -481,14 +526,14 @@
     });
     const dd = document.querySelector(".nav-bar .btn-nav-more");
     if (dd) {
-      const inMore = NAV_MORE.some(m => m[0] === file);
+      const inMore = file === "tax.html" || NAV_MORE.some(m => m[0] === file);
       dd.classList.toggle("is-current", inMore);
       dd.querySelectorAll("a.dd-item[href]").forEach(a => a.classList.toggle("current", (a.getAttribute("href") || "").toLowerCase() === file));
     }
   }
   function run() {
     buildNav();
-    
+    placeSettings();
     swapSlots(document);
     swapHeadings(document);
     swapLeading(document);
@@ -504,7 +549,25 @@
       run();
     });
   };
+  // La barra se esconde al bajar y vuelve al subir (o al llegar arriba o al final).
+  function watchScroll() {
+    const root = document.documentElement;
+    let last = window.scrollY, travel = 0;
+    window.addEventListener("scroll", () => {
+      const y = Math.max(0, window.scrollY), step = y - last;
+      last = y;
+      if (!step) return;
+      travel = Math.sign(step) === Math.sign(travel) ? travel + step : step;
+      const end = y + window.innerHeight >= root.scrollHeight - 40;
+      const busy = document.querySelector(".nav-dropdown.show, dialog[open]") || document.querySelector(".taxfly-main-nav")?.contains(document.activeElement) && document.activeElement.matches(":focus-visible");
+      if (!isCompact() || y < 80 || end || busy || travel < -12) root.classList.remove("tf-nav-away");
+      else if (travel > 24) root.classList.add("tf-nav-away");
+    }, { passive: true });
+  }
   function start() {
+    watchScroll();
+    if (typeof matchMedia === "function") matchMedia("(max-width: 1199px)").addEventListener?.("change", placeSettings);
+    document.addEventListener("click", event => { if (!event.target.closest(".btn-nav-more")) closeMore(); });
     if(navOnly){
       run();
       window.I18N?.onChange(schedule);

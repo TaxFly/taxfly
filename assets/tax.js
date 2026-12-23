@@ -41,10 +41,23 @@ try {
 
 let currentUser = null;
 
-let tripData = {
-  destination: "Orlando",
-  date: "2027-01-01"
-};
+// Hasta que responde la cuenta se muestra lo último guardado o la fecha del viaje activo; nunca una inventada.
+function activeTripDate(uid, pid) {
+  try {
+    if (!uid || !pid || !window.TripContext) return "";
+    const id = window.TripContext.view(uid, pid);
+    return window.TripContext.readTrips(uid, pid).find(t => t.id === id)?.startDate || "";
+  } catch (e) { return ""; }
+}
+let tripData = (() => {
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem("taxusa_cached_trip") || "null"); } catch (e) {}
+  const ls = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  return {
+    destination: cached?.destination || "Orlando",
+    date: cached?.date || activeTripDate(ls("perfilActivoUid") || ls("taxusa_offline_uid"), ls("perfilActivoId"))
+  };
+})();
 
 let currentTip = 0;
 
@@ -1028,7 +1041,7 @@ window.closeTripModal = () => document.getElementById("tripModal").classList.rem
 
 window.saveTripSettings = async () => {
   const dest = document.getElementById("input-destination").value || "Orlando";
-  const date = document.getElementById("input-date").value || "2027-01-01";
+  const date = document.getElementById("input-date").value || tripData.date || "";
   tripData = {
     destination: dest,
     date: date
@@ -1071,7 +1084,13 @@ function updateTripUI() {
 }
 
 function updateCountdown() {
-  if (!tripData.date) return;
+  if (!tripData.date) {
+    const lg = localStorage.getItem("appLang") || "es", el = document.getElementById("timer");
+    el.classList.remove("tf-cd");
+    el.innerText = lg === "en" ? "Tap to set your date" : lg === "pt" ? "Toque para definir a data" : "Tocá para poner la fecha";
+    document.getElementById("tf-cd-when")?.remove();
+    return;
+  }
   const diff = new Date(tripData.date + "T00:00:00").getTime() - Date.now();
   const lang = localStorage.getItem("appLang") || "es";
   const t = i18n[lang];
@@ -1303,6 +1322,8 @@ async function handleAuthState(user) {
       try {
         localStorage.setItem("taxusa_cached_trip", JSON.stringify(tripData));
       } catch (e) {}
+    } else if (snap.exists()) {
+      tripData = { destination: "Orlando", date: activeTripDate(user.uid, perfilId) };
     }
     autoSelectTaxByCity(tripData.destination);
   } catch (e) {
@@ -2046,7 +2067,8 @@ window.calculate = () => {
   calcSplit();
 };
 
-window.onload = () => {
+// El módulo espera a Firebase: si "load" ya pasó cuando llega acá, se arranca igual.
+const startTax = () => {
   const ss = document.getElementById("state-select");
   Object.keys(taxData).sort().forEach(s => {
     const o = document.createElement("option");
@@ -2101,6 +2123,7 @@ window.onload = () => {
   if (tc) tc.innerText = econTips[lang][tipIndex];
   tipTimer = setInterval(window.cambiarConsejo, 8e3);
 };
+if (document.readyState === "complete") setTimeout(startTax, 0); else window.addEventListener("load", startTax, { once: true });
 
 window.switchCalcTab = tab => {
   const tabs = { individual: "tab-individual", cart: "tab-cart", discount: "tab-discount" };

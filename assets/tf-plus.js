@@ -318,13 +318,9 @@
     renderToday(); renderStrip();
   }
   function mountFab() {
-    if ($("#tfp-fab")) return;
-    const b = document.createElement("button");
-    b.id = "tfp-fab"; b.className = "tfp-fab"; b.type = "button";
-    b.setAttribute("aria-label", L("Cargar gasto rápido", "Quick expense", "Gasto rápido"));
-    b.innerHTML = ic("plus", 24) + `<span>${L("Gasto", "Expense", "Gasto")}</span>`;
-    b.addEventListener("click", openSheet);
-    document.body.appendChild(b);
+    if ($("#tfp-side-add")) return;
+    // Celular y tablet: lo abre el "+" de la barra (assets/ui.js). PC: botón de la barra lateral.
+    window.taxflyQuickExpense = openSheet;
     const side = document.createElement("button");
     side.id = "tfp-side-add"; side.type = "button";
     side.innerHTML = ic("plus", 18) + `<span>${L("Cargar gasto", "Add expense", "Adicionar gasto")}</span><kbd>G</kbd>`;
