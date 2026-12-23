@@ -1062,7 +1062,7 @@ function showSyncBanner(msg, isError) {
   if (!b) {
     b = document.createElement("div");
     b.id = "sync-banner";
-    b.style.cssText = "position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:10px 18px;font-size:.78rem;font-weight:700;color:var(--text-sub);box-shadow:var(--shadow-lg);z-index:9999;display:flex;align-items:center;gap:8px;white-space:nowrap;";
+    b.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:10px 18px;font-size:.78rem;font-weight:700;color:var(--text-sub);box-shadow:var(--shadow-lg);z-index:9999;display:flex;align-items:center;gap:8px;white-space:nowrap;";
     document.body.appendChild(b);
   }
   b.innerHTML = (isError ? "⚠️ " : "☁️ ") + msg;
@@ -1105,33 +1105,58 @@ function renderList() {
     const suggested = linked ? null : documentSuggestions(doc)[0];
     const cfg = TYPE_CFG[doc.type] || TYPE_CFG["📦"];
     const f0 = doc.files?.[0];
-    const pages = doc.files?.filter(f => f.kind === "pdf").length || 0;
-    const imgs = doc.files?.filter(f => f.kind === "img").length || 0;
     const date = new Date(doc.createdAt).toLocaleDateString(lang === "pt" ? "pt-BR" : lang === "en" ? "en-US" : "es-AR", {
       day: "2-digit",
       month: "short",
       year: "numeric"
-    });
-    let preview = "";
-    const hasFiles = doc.files && doc.files.length > 0;
+    }).replace(/ de /g, " ");
+    const files = doc.files || [];
+    const hasFiles = files.length > 0;
     const availability=window.TaxflyCare?.documentAvailability(doc);
     const allLocal=!!availability?.complete&&window._tfDocsCacheScope===JSON.stringify([window._uid||"sin-usuario",getPerfilId()])&&!!window._tfDocsCachedIds?.has(doc.id);
-    const offlineBadge=`<div class="doc-offline-badge" data-notr>${!hasFiles?tfL3('Sin archivos adjuntos','No attached files','Sem arquivos anexados'):allLocal?tfL3('Disponible sin conexión','Available offline','Disponível sem conexão'):tfL3('Archivos pendientes de descargar','Files not downloaded yet','Arquivos ainda não baixados')}</div>`;
-    if(f0?.kind==='img'&&f0.dataUrl){
-      preview=`<img class="doc-thumb" src="${f0.dataUrl}" alt="${esc(tfL3('Vista previa del documento','Document preview','Prévia do documento'))}" loading="lazy">`;
-    }else if(f0?.kind==='pdf'&&f0.dataUrl){
-      const cached=_pdfThumbCache.get(doc.id);
-      preview=cached?`<img class="doc-thumb" src="${cached}" alt="${esc(tfL3('Vista previa del documento','Document preview','Prévia do documento'))}" loading="lazy">`:`<div class="doc-thumb doc-pdf-thumb" data-pdf-thumb="${doc.id}"><span class="doc-pdf-thumb-ph">PDF</span></div>`;
-      preview+=`<div class="doc-pdf-preview" data-notr><div class="doc-pdf-icon"><span>PDF</span></div><div class="doc-pdf-meta"><div class="doc-pdf-filename">${esc(f0.name||doc.name)}</div><div class="doc-pdf-size">PDF</div></div></div>`;
-    }else if(f0){
-      const kind=f0.kind==='pdf'?'PDF':tfL3('Imagen','Image','Imagem');
-      preview=`<div class="doc-pdf-preview" data-notr><div class="doc-pdf-icon"><span>${kind}</span></div><div class="doc-pdf-meta"><div class="doc-pdf-filename">${esc(f0.name||doc.name)}</div><div class="doc-pdf-size">${kind}</div></div></div>`;
-    }
-    if(hasFiles){preview+=`<ul class="tf-document-files" data-notr>${doc.files.map(file=>`<li><span>${esc(file.name||doc.name)}</span><small>${file.kind==='pdf'?'PDF':tfL3('Imagen','Image','Imagem')}</small></li>`).join('')}</ul>`;}
+    const ico = (name, size) => window.uiTipIcon ? window.uiTipIcon(name, size) : "";
+    const kindLabel = file => file.kind === "pdf" ? "PDF" : tfL3("Imagen", "Image", "Imagem");
+    const status = !hasFiles ? ["none", "file", tfL3("Sin archivos adjuntos", "No attached files", "Sem arquivos anexados")]
+      : allLocal ? ["ok", "check", tfL3("Disponible sin conexión", "Available offline", "Disponível sem conexão")]
+      : ["wait", "download", tfL3("Archivos pendientes de descargar", "Files not downloaded yet", "Arquivos ainda não baixados")];
+    const offlineBadge = `<span class="doc-offline-badge ${status[0]}" data-notr>${ico(status[1], 13)}${status[2]}</span>`;
+    // La miniatura muestra la primera página desde arriba, como una hoja.
+    const thumbAlt = esc(tfL3("Vista previa del documento", "Document preview", "Prévia do documento"));
+    const cachedThumb = f0?.kind === "pdf" ? _pdfThumbCache.get(doc.id) : null;
+    let thumb;
+    if (f0?.kind === "img" && f0.dataUrl) thumb = `<img class="doc-thumb" src="${f0.dataUrl}" alt="${thumbAlt}" loading="lazy">`;
+    else if (cachedThumb) thumb = `<img class="doc-thumb" src="${cachedThumb}" alt="${thumbAlt}" loading="lazy">`;
+    else if (f0?.kind === "pdf" && f0.dataUrl) thumb = `<div class="doc-thumb doc-thumb-ph" data-pdf-thumb="${doc.id}" data-notr>PDF</div>`;
+    else thumb = `<div class="doc-thumb doc-thumb-ph" data-notr>${f0 ? kindLabel(f0) : ico("file", 24)}</div>`;
+    const more = files.length > 1 ? `<span class="doc-thumb-count" data-notr>${files.length}</span>` : "";
+    const filesLine = files.length > 1
+      ? `${files.length} ${tfL3("archivos", "files", "arquivos")}`
+      : hasFiles ? kindLabel(f0) : "";
+    // Con un solo archivo el título ya lo identifica: la lista aparece desde dos.
+    const fileList = files.length > 1 ? `<ul class="doc-files" data-notr>${files.slice(0, 3).map(file => `<li>${esc(file.name || doc.name)}</li>`).join("")}${files.length > 3 ? `<li class="more">+${files.length - 3}</li>` : ""}</ul>` : "";
     const typeLabel = lbl[doc.type] || "Doc";
-    const totalFiles = doc.files?.length || 0;
-    return `<div class="doc-card" style="border-left-color:${cfg.color}" onclick="openViewer('${doc.id}')">\n            <div class="doc-stripe" style="background:${cfg.color}"></div>\n            <div class="doc-body">\n                <div class="doc-top">\n                    <div class="doc-icon" style="background:${cfg.bg}">${doc.type}</div>\n                    <div class="doc-info">\n                        <div class="doc-name">${esc(doc.name)}${window.tfSyncBadge ? tfSyncBadge(window._tfPendingDocs && window._tfPendingDocs.has(doc.id) ? "pending" : "ok", true) : ""}</div>\n                        <div class="doc-meta">\n                            <span>${typeLabel}</span>\n                            ${linked ? `<span class="doc-meta-dot"></span><span>Reserva: ${esc(linked.name)}</span>` : ""}\n                            <span class="doc-meta-dot"></span>\n                            <span>${date}</span>\n                            <span class="doc-meta-dot"></span>\n                            <span>${totalFiles} ${totalFiles===1?tfL3("archivo","file","arquivo"):tfL3("archivos","files","arquivos")}</span>\n                        </div>\n                    </div>\n                    <div class="doc-btns">\n                        ${linked ? `<a class="doc-view-btn" href="planificacion.html?section=reservas&reservation=${encodeURIComponent(linked.id)}" onclick="event.stopPropagation()" style="text-decoration:none;">VER RESERVA</a>` : ""}\n                        <button class="doc-view-btn" onclick="event.stopPropagation();openDocumentLink('${doc.id}')">${linked?'CAMBIAR VÍNCULO':'VINCULAR'}</button>
-                        <button class="doc-view-btn" onclick="event.stopPropagation();openViewer('${doc.id}')">${t.lbl_ver || "VER"}</button>\n                        <button class="doc-del-btn" onclick="event.stopPropagation();deleteDoc('${doc.id}')" title="Eliminar" aria-label="Eliminar documento">🗑️</button>\n                    </div>\n                </div>\n                ${!linked && suggested ? `<div class="doc-link-hint">🔗 Podría corresponder a <button type="button" onclick="event.stopPropagation();openDocumentLink('${doc.id}')">${esc(suggested.reservation.name)}</button></div>` : ""}\n                ${preview}\n                ${offlineBadge}\n            </div>\n        </div>`;
+    const linkRow = linked
+      ? `<a class="doc-link-chip" data-notr href="planificacion.html?section=reservas&reservation=${encodeURIComponent(linked.id)}" onclick="event.stopPropagation()" aria-label="${esc(tfL3("Ver reserva", "View booking", "Ver reserva") + ": " + linked.name)}">${ico("link", 14)}<span>${esc(linked.name)}</span></a>`
+      : suggested ? `<div class="doc-link-hint" data-notr>${tfL3("Podría corresponder a", "Might belong to", "Pode corresponder a")} <button type="button" onclick="event.stopPropagation();openDocumentLink('${doc.id}')">${esc(suggested.reservation.name)}</button></div>` : "";
+    return `<div class="doc-card" style="--doc-c:${cfg.color};--doc-bg:${cfg.bg}" onclick="openViewer('${doc.id}')">
+      <div class="doc-main">
+        <div class="doc-thumb-wrap">${thumb}${more}</div>
+        <div class="doc-info">
+          <div class="doc-kind"><span class="doc-icon">${doc.type}</span><span>${typeLabel}</span></div>
+          <div class="doc-name">${esc(doc.name)}${window.tfSyncBadge && window._tfPendingDocs?.has(doc.id) ? tfSyncBadge("pending", true) : ""}</div>
+          <div class="doc-meta" data-notr><span>${date}</span>${filesLine ? `<span>${filesLine}</span>` : ""}</div>
+          ${fileList}
+          ${linkRow}
+          ${offlineBadge}
+        </div>
+        <div class="doc-pin-slot"></div>
+      </div>
+      <div class="doc-btns" data-notr>
+        <button type="button" class="doc-view-btn main" onclick="event.stopPropagation();openViewer('${doc.id}')">${tfL3("Ver", "View", "Ver")}</button>
+        <button type="button" class="doc-view-btn" onclick="event.stopPropagation();openDocumentLink('${doc.id}')">${linked ? tfL3("Cambiar vínculo", "Change link", "Alterar vínculo") : tfL3("Vincular", "Link", "Vincular")}</button>
+        <button type="button" class="doc-del-btn" onclick="event.stopPropagation();deleteDoc('${doc.id}')" title="${tfL3("Eliminar", "Delete", "Excluir")}" aria-label="${tfL3("Eliminar documento", "Delete document", "Excluir documento")}">${ico("trash", 17) || "🗑️"}</button>
+      </div>
+    </div>`;
   }).join("");
   setupPdfThumbObserver();
 }
@@ -1172,8 +1197,8 @@ async function renderPdfThumb(el) {
     const baseVp = page.getViewport({
       scale: 1
     });
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const scale = (el.clientWidth || 260) * dpr / baseVp.width;
+    const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 2), 3);
+    const scale = (el.clientWidth || 104) * dpr / baseVp.width;
     const vp = page.getViewport({
       scale
     });
@@ -1184,7 +1209,7 @@ async function renderPdfThumb(el) {
       canvasContext: canvas.getContext("2d"),
       viewport: vp
     }).promise;
-    const dataUrl = canvas.toDataURL("image/jpeg", .75);
+    const dataUrl = canvas.toDataURL("image/jpeg", .85);
     _pdfThumbCache.set(id, dataUrl);
     if (document.body.contains(el)) {
       el.outerHTML = `<img class="doc-thumb" src="${dataUrl}" alt="${esc(tfL3('Vista previa del documento','Document preview','Prévia do documento'))}" loading="lazy">`;

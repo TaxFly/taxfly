@@ -462,7 +462,7 @@
         let btn = card.querySelector(".tfp-pin");
         if (!btn) {
           btn = document.createElement("button"); btn.type = "button"; btn.className = "tfp-pin";
-          const btns = card.querySelector(".doc-btns") || card.querySelector(".doc-top");
+          const btns = card.querySelector(".doc-pin-slot") || card.querySelector(".doc-btns") || card.querySelector(".doc-top");
           (btns || card).prepend(btn);
           btn.addEventListener("click", ev => {
             ev.stopPropagation();
